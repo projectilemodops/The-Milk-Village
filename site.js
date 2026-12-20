@@ -87,13 +87,8 @@ fill('svc',svc.map(([e,h,p])=>`<div class="cat"><span aria-hidden="true">${e}</s
 const dur=[["A day","Daytime visit, up to 8 hours"],["One week","Daytime, Monday to Saturday"],["Two weeks","Daytime, Monday to Saturday"],["Four weeks","Daytime, Monday to Saturday"],["Live-in","She stays with you, for one to six weeks"]];
 fill('dur',dur.map(([h,p])=>`<div><b>${esc(h)}</b><span>${esc(p)}</span></div>`).join(''));
 fill('om-svc',svc.map(([e,h])=>`<label class="tick"><input type="checkbox" name="svc" value="${esc(h)}"> ${esc(h)}</label>`).join(''));
-const od=$('om-dur');if(od)od.insertAdjacentHTML('beforeend',dur.map(([h])=>`<option>${esc(h)}</option>`).join(''));
-const role=$('om-role'),pick=$('om-pick');
-const sum=()=>{const s=[...document.querySelectorAll('#om-svc input:checked')].map(i=>i.value);const d=od.value;
-$('om-sum').textContent=s.length||d?'Your request: '+(s.length?s.join(', '):'no services picked yet')+(d?', for '+d.toLowerCase():'')+'.':''};
-if(role){role.addEventListener('change',()=>{const b=role.value==='book';pick.hidden=!b;od.required=b});pick.addEventListener('change',sum)}
 const omf=$('om-form');
-if(omf)omf.addEventListener('submit',e=>{if(role.value==='book'&&!document.querySelector('#om-svc input:checked')){e.stopImmediatePropagation();e.preventDefault();$('om-sum').textContent='Pick at least one service.'}},true);
+if(omf)omf.addEventListener('submit',e=>{if(!omf.querySelector('#om-svc input:checked')){e.stopImmediatePropagation();e.preventDefault();$('om-sum').textContent='Tick at least one service you can offer.'}else{$('om-sum').textContent=''}},true);
 
 // registration form (meeting page only)
 const f=$('reg');

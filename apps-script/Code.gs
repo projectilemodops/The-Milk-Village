@@ -21,7 +21,7 @@ const SEND_EMAILS = true;                  // set to false to stop all emails
 
 const COLUMNS = {
   'meeting':         ['name','whatsapp','email','stage','want','source','sister','consent'],
-  'omugwo':          ['name','whatsapp','email','area','role','svc','duration','consent'],
+  'omugwo':          ['name','whatsapp','email','area','work','svc','availability','experience','consent'],
   'market-mums':     ['name','whatsapp','email','area','need','consent'],
   'market-business': ['business','name','whatsapp','email','category','area','consent']
 };
@@ -106,33 +106,20 @@ function buildEmail(form, d) {
       ['p', 'See you there,\nDr Fikayo and the Milk Village team']
     ];
   } else if (form === 'omugwo') {
-    const role = String(d.role || '');
-    let middle;
-    if (/become/i.test(role)) {
-      subject = 'Thank you for offering to be a Village Sister';
-      middle = [
-        ['p', 'Thank you for offering to be a Village Sister. Mums who have been through the early months are exactly who a new mum needs.'],
-        ['p', 'Omugwo is still being shaped. When we are ready, we will contact you about the short training with our doctors and how pairing will work.']
-      ];
-    } else if (/book/i.test(role)) {
-      subject = "You're on the Omugwo waitlist";
-      const what = (d.svc ? d.svc : 'help at home') + (d.duration ? ', for ' + String(d.duration).toLowerCase() : '');
-      middle = [
-        ['p', "You're on the Omugwo waitlist to book a Village Sister to help at home."],
-        ['p', 'You asked for: ' + what + '. We will use this to set prices, and we will send you yours before Omugwo opens.']
-      ];
-    } else {
-      subject = "You're on the Omugwo waitlist";
-      middle = [
-        ['p', "You're on the Omugwo waitlist for a free Village Sister pairing: a mum a few months ahead of you who checks in every week for your first three months."],
-        ['p', 'We will message you on WhatsApp when pairing opens.']
-      ];
-    }
-    blocks = [['p', 'Hi ' + name + ',']].concat(middle, [
-      ['p', 'Omugwo is still a plan, and what you tell us helps shape it. If there is anything else you need in the first months, reply to this email and tell us.'],
-      join,
-      ['p', 'With love,\nThe Milk Village team']
-    ]);
+    subject = "You're on the Village Sister waitlist";
+    blocks = [
+      ['p', 'Hi ' + name + ','],
+      ['p', 'Thank you for joining the waitlist to work as a Village Sister with the Milk Village. Village Sisters help new mums at home so they can rest, heal and feed their babies.'],
+      ['p', 'What you told us:\nHow you want to work: ' + (d.work || 'not given') + '\nServices: ' + (d.svc || 'not given') + '\nWhen you can work: ' + (d.availability || 'not given')],
+      ['p', 'What happens next:'],
+      ['list', [
+        'As we build the team, we will contact shortlisted people on WhatsApp.',
+        'We will ask for a valid ID, a guarantor and two references.',
+        'Everyone who joins takes a short training with our doctors on newborn safety, the danger signs and supporting breastfeeding.'
+      ]],
+      ['p', 'Omugwo is still being shaped, so details may change. If you have questions, reply to this email.'],
+      ['p', 'Thank you for wanting to help,\nThe Milk Village team']
+    ];
   } else if (form === 'market-mums') {
     subject = "You're on the Village Market waitlist";
     blocks = [

@@ -8,7 +8,7 @@ SHORT = {
  "index.html": "A free WhatsApp community for pregnant women and new mums in Nigeria. Clear answers on breastfeeding and newborn care from doctors, and support from mums who understand.",
  "learn.html": "Breastfeeding, newborn care, food for mum, myths and going back to work: what the Milk Village covers, and answers to common questions.",
  "village.html": "How the Milk Village WhatsApp community runs: Morning Gist, The Gate is Open, Village Square, the Friday Milk Village Meeting and house rules.",
- "omugwo.html": "Omugwo by Village Sisters: free pairing with a mum a few months ahead, or book a trained Village Sister to help at home. Join the waitlist.",
+ "omugwo.html": "Omugwo by Village Sisters: support for new mums at home. Want to work as a Village Sister, employed or booked by families? Join the waitlist.",
  "market.html": "The Village Market: checked businesses for cleaning, cooked meals, laundry, nannies and mum's health, with member discounts. Join the waitlist.",
  "meeting.html": "Register for the first Milk Village Meeting, a free live session with doctors on your baby's first two weeks.",
  "about.html": "Meet Dr Fikayo, the medical doctor behind the Milk Village, and what the community stands by.",
@@ -147,7 +147,7 @@ body["index.html"] = ('The Milk Village', 'Home page of The Milk Village, a free
 <h2 id="soon-h">What's next in the village</h2>
 <p class="lede">The village is growing past feeding advice. Here's what we're planning for mums in 2027. Join a waitlist to help shape it.</p>
 <div class="cards4">
-<a class="door" href="omugwo.html"><span aria-hidden="true">🤝</span><h3>Omugwo</h3><p>Free pairing with a Village Sister who checks in on you, or book a trained Village Sister to cook, clean and help at home.</p><em>Join the waitlist</em></a>
+<a class="door" href="omugwo.html"><span aria-hidden="true">🤝</span><h3>Omugwo</h3><p>Free pairing with a Village Sister who checks in on you, or book a trained Village Sister to cook, clean and help at home.</p><em>See the plan, or work with us</em></a>
 <a class="door" href="market.html"><span aria-hidden="true">🛍️</span><h3>Village Market</h3><p>Checked businesses for cleaning, cooked meals, laundry, nannies and more, with discounts for village members.</p><em>Join the waitlist</em></a>
 <div class="door"><span aria-hidden="true">🩺</span><h3>Our professionals</h3><p>Doctors, a neonatologist, midwives, nutritionists and physiotherapists taking turns at the Friday Milk Village Meeting.</p><em>Panel announced soon</em></div>
 <div class="door"><span aria-hidden="true">💬</span><h3>Ask the village</h3><p>The best answers from Village Square, saved on this site so you can search them any time.</p><em>Opening after launch</em></div>
@@ -297,7 +297,7 @@ body["about.html"] = ('About: The Milk Village', 'About page of The Milk Village
 </section>
 ''')
 
-body["omugwo.html"] = ('Omugwo: The Milk Village', 'Omugwo page of The Milk Village, a support programme still in concept, with an open waitlist, with two options: free Village Sister pairing, where a mum a few months ahead checks in weekly, and paid home help, where a trained Village Sister comes to cook, clean, do laundry and help with the baby, priced by services and duration. Includes a request builder and sign-up of interest. Cream, teal and coral page.', phead("Omugwo, by Village Sisters", "In many Nigerian homes, a mother or aunty comes after the baby arrives to cook, clean and let the new mum rest. Omugwo is our version of that care, for every mum in the village, including mums with no one to come.", "In the works", "Join the Omugwo waitlist") + """
+body["omugwo.html"] = ('Omugwo: The Milk Village', 'Omugwo page of The Milk Village, a support programme still in concept, with an open waitlist, with two options: free Village Sister pairing, where a mum a few months ahead checks in weekly, and paid home help, where a trained Village Sister comes to cook, clean, do laundry and help with the baby, priced by services and duration. Includes a waitlist for women who want to work as paid Village Sisters, employed or booked by families. Cream, teal and coral page.', phead("Omugwo, by Village Sisters", "In many Nigerian homes, a mother or aunty comes after the baby arrives to cook, clean and let the new mum rest. Omugwo is our version of that care, for every mum in the village, including mums with no one to come.", "In the works", "Work as a Village Sister") + """
 <section aria-labelledby="ways-h">
 <div class="wrap">
 <p class="concept">Omugwo is a concept we're shaping with mums. The details below are our plan, and they may change as we hear from people on the waitlist.</p>
@@ -332,7 +332,7 @@ body["omugwo.html"] = ('Omugwo: The Milk Village', 'Omugwo page of The Milk Vill
 <div class="svc" id="svc"></div>
 <h3 class="sub">How long you can book her</h3>
 <div class="dur" id="dur"></div>
-<p class="lede">Your price depends on the services you pick and how long you book. Prices will be shared at launch.</p>
+<p class="lede">Your price depends on the services you pick and how long you book. Prices will be shared when bookings open, in the WhatsApp village.</p>
 </div>
 </section>
 
@@ -365,29 +365,37 @@ body["omugwo.html"] = ('Omugwo: The Milk Village', 'Omugwo page of The Milk Vill
 <section id="waitlist" aria-labelledby="int-h">
 <div class="wrap two">
 <div>
-<h2 id="int-h">Join the Omugwo waitlist</h2>
-<p class="lede">Tell us which part of Omugwo you'd use. Your answers help us decide what to build first, and you'll be the first to hear when it opens. If you'd book a Village Sister, pick the services and time you'd need. That tells us what to price.</p>
+<span class="soon">Waitlist open</span>
+<h2 id="int-h">Work as a Village Sister</h2>
+<p class="lede">We're building a team of Village Sisters to help new mums at home. Join the waitlist if you'd like to do this work. There are two ways to work with us:</p>
+<div class="routes">
+<div><b>Employed</b><p>Work for the Milk Village on a regular schedule. We assign your bookings and pay you directly.</p></div>
+<div><b>Booked</b><p>Set your own days and services. Families book you through the Milk Village, and you're paid for each booking.</p></div>
+</div>
+<p class="lede">If you're shortlisted, we'll ask for a valid ID, a guarantor and two references, and you'll take a short training with our doctors on newborn safety and supporting breastfeeding.</p>
+<p class="lede"><b>Are you a mum who wants help at home?</b> Join the WhatsApp village. We'll announce there when bookings open.</p>
+<p><a class="btn o wa" href="#join">Join the Village</a></p>
 </div>
 <div>
 <form class="interest" id="om-form" data-form="omugwo" novalidate>
 <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
-
-<label>First name<input name="name" autocomplete="given-name" required></label>
+<label>Full name<input name="name" autocomplete="name" required></label>
 <label>WhatsApp number<input name="whatsapp" type="tel" inputmode="tel" placeholder="080..." required></label>
 <label>Email <small>(optional, for your confirmation email)</small><input name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com"></label>
 <label>Area or city<input name="area" placeholder="e.g. Surulere, Lagos" required></label>
-<label>I want to<select name="role" id="om-role" required><option value="">Choose one</option><option value="pair">Get a free Village Sister pairing</option><option value="book">Book a Village Sister to help at home</option><option value="join">Become a Village Sister</option></select></label>
-<fieldset class="pick" id="om-pick" hidden>
-<legend>Services I need</legend>
+<label>How would you like to work?<select name="work" required><option value="">Choose one</option><option>Employed by the Milk Village</option><option>Booked by families</option><option>Either is fine</option></select></label>
+<fieldset class="pick">
+<legend>Services you can offer</legend>
 <div class="checks" id="om-svc"></div>
-<label>For how long?<select name="duration" id="om-dur"><option value="">Choose one</option></select></label>
-<p class="sum" id="om-sum"></p>
 </fieldset>
-<label class="tick"><input type="checkbox" name="consent" value="yes" required> I agree for The Milk Village to contact me on WhatsApp about the Omugwo waitlist.</label>
+<label>When can you work?<select name="availability" required><option value="">Choose one</option><option>Weekdays, daytime</option><option>Weekends</option><option>Live-in</option><option>Flexible</option></select></label>
+<label>Experience caring for newborns<select name="experience" required><option value="">Choose one</option><option>None yet, but willing to learn</option><option>Less than 1 year</option><option>1 to 3 years</option><option>More than 3 years</option></select></label>
+<p class="sum" id="om-sum" role="status"></p>
+<label class="tick"><input type="checkbox" name="consent" value="yes" required> I agree for The Milk Village to contact me on WhatsApp about working as a Village Sister.</label>
 <button class="btn c" type="submit">Join the waitlist</button>
 <p class="draft">Draft site: answers are not saved yet.</p>
 </form>
-<div class="done thanks" role="status"><h3>You're on the waitlist.</h3><p>We'll message you on WhatsApp as Omugwo takes shape. Join the village now so you hear about it first.</p><a class="btn c wa" href="#join">Join the Village</a></div>
+<div class="done thanks" role="status"><h3>You're on the Village Sister waitlist.</h3><p>Thank you. We'll contact you on WhatsApp as we start building the team.</p></div>
 </div>
 </div>
 </section>
