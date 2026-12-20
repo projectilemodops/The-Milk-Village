@@ -1,7 +1,7 @@
 {
 // ---- settings: the only two lines to change ----
 const WA='https://chat.whatsapp.com/H68yjnPQzK174qCr5yNC2F';
-const SHEET_URL=''; // paste the Google Apps Script web app URL here (ends in /exec)
+const SHEET_URL='https://script.google.com/macros/s/AKfycbw8cD4YvTBAuxgB2mAbTZ_Dd7xyeUrKqfjifA1dWwdFXI_nPrSTSyU0BP7ACU8XKa8Q/exec'; // Google Apps Script web app (see apps-script/Code.gs)
 // -------------------------------------------------
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
