@@ -6,7 +6,7 @@ Website for [milkvillage.ng](https://milkvillage.ng): a free WhatsApp community 
 
 | Page | File |
 |---|---|
-| Home | index.html |
+| Home (/) | index.html |
 | Learn | learn.html |
 | The Village (WhatsApp rhythm and house rules) | village.html |
 | Omugwo, by Village Sisters (concept, waitlist) | omugwo.html |
@@ -31,6 +31,10 @@ python3 tools/build.py --live
 ```
 
 Small text fixes can also be made straight in the .html files.
+
+## Clean addresses
+
+`vercel.json` turns on clean URLs, so pages live at /learn, /village and so on. The live build (`--live`) writes links without .html.
 
 ## Going live
 

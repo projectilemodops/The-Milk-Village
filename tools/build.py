@@ -18,7 +18,7 @@ SHORT = {
 CUR = {"p": "index.html"}
 def head(title, desc):
     short = SHORT.get(CUR["p"], "")
-    url = "https://milkvillage.ng/" + ("" if CUR["p"] == "index.html" else CUR["p"])
+    url = "https://milkvillage.ng/" + ("" if CUR["p"] == "index.html" else CUR["p"][:-5])
     search = "" if LIVE else f'<meta name="claude:search" content="{desc}">\n'
     return f'''<!DOCTYPE html>
 <html lang="en">
@@ -36,7 +36,7 @@ def head(title, desc):
 <meta name="theme-color" content="#0F5C5A">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 '''
@@ -77,7 +77,7 @@ def foot():
 <p class="note">Everything on this site is general health education. It is not a diagnosis and doesn't replace your own doctor, nurse or midwife. © 2027 The Milk Village</p>
 </div>
 </footer>
-<script src="site.js?v=4"></script>
+<script src="site.js?v=5"></script>
 </body>
 </html>
 '''
@@ -520,5 +520,11 @@ for href in [h for h, _ in PAGES] + ["404.html"]:
     CUR["p"] = href
     title, desc, main = body[href]
     html = head(title, desc) + header(href) + "<main>\n" + main + "</main>\n" + foot()
+    if LIVE:
+        import re as _re
+        html = _re.sub(r'href="index\.html(#[\w-]*)?"', lambda m: 'href="/' + (m.group(1) or '') + '"', html)
+        html = _re.sub(r'href="([a-z0-9-]+)\.html(#[\w-]*)?"', lambda m: 'href="/' + m.group(1) + (m.group(2) or '') + '"', html)
+        html = html.replace('href="style.css', 'href="/style.css').replace('src="site.js', 'src="/site.js').replace('src="logo.svg"', 'src="/logo.svg"').replace('src="symbol.svg"', 'src="/symbol.svg"').replace('href="symbol.svg"', 'href="/symbol.svg"')
+        html = _re.sub(r'src="(p[1-4]\.jpg)"', r'src="/\1"', html)
     open(href, "w").write(html)
 print("built")

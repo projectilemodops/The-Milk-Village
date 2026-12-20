@@ -4,6 +4,7 @@ const WA='https://chat.whatsapp.com/H68yjnPQzK174qCr5yNC2F';
 const SHEET_URL='https://script.google.com/macros/s/AKfycbw8cD4YvTBAuxgB2mAbTZ_Dd7xyeUrKqfjifA1dWwdFXI_nPrSTSyU0BP7ACU8XKa8Q/exec'; // Google Apps Script web app (see apps-script/Code.gs)
 // -------------------------------------------------
 const $=id=>document.getElementById(id);
+const MEET=location.pathname.endsWith('.html')?'meeting.html':'/meeting'; // clean links on the live site, .html in previews
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 document.querySelectorAll('a.wa').forEach(a=>{if(WA){a.href=WA;a.target='_blank';a.rel='noopener'}});
 if(SHEET_URL)document.querySelectorAll('.draft').forEach(p=>p.remove());
@@ -15,7 +16,7 @@ if(d.website)return; // spam trap
 fetch(SHEET_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(d)}).catch(()=>{})};
 
 // old invite links (#from-name on the home page) go to the meeting page
-if(!$('reg')&&/^#from-[a-z0-9-]+$/.test(location.hash))location.replace('meeting.html'+location.hash);
+if(!$('reg')&&/^#from-[a-z0-9-]+$/.test(location.hash))location.replace(MEET+location.hash);
 
 // phone menu
 const hd=document.querySelector('header'),mb=$('menu-btn');
@@ -96,11 +97,11 @@ if(f){
 const done=$('done');
 const slug=v=>v.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,30);
 const msg=u=>"Hi sis! I just registered for the first Milk Village Meeting, a free live session with a doctor on a baby's first two weeks. Come with me! Register here: "+u;
-let inviteUrl=new URL('meeting.html',location.href).href;
+let inviteUrl=new URL(MEET,location.href).href;
 f.addEventListener('submit',e=>{e.preventDefault();if(!f.checkValidity()){f.reportValidity();return}
 const name=f.elements.name.value.trim(),n=slug(name);
 $('d-name').textContent=name;send(f);
-inviteUrl=new URL('meeting.html'+(n?'#from-'+n:''),location.href).href;
+inviteUrl=new URL(MEET+(n?'#from-'+n:''),location.href).href;
 $('wa-inv').href='https://wa.me/?text='+encodeURIComponent(msg(inviteUrl));
 f.style.display='none';done.style.display='block';done.scrollIntoView({block:'start'})});
 $('copy').addEventListener('click',async()=>{const out=$('copied');

@@ -1,10 +1,15 @@
 # Setting up the live site
 
+The site is hosted on Vercel at the-milk-village.vercel.app and updates by itself whenever the main branch on GitHub changes. Page addresses have no .html: /learn, /village, /omugwo, /market, /meeting, /about, /danger. Old .html links redirect to the clean address.
+
+The Netlify steps in Part 2 and Part 3 are kept for reference only. For the domain on Vercel, open the project in Vercel, go to Settings > Domains, add milkvillage.ng and www.milkvillage.ng, and copy the DNS records Vercel shows into your domain provider's settings.
+
 What's in this repository
 - The website: index.html and the other .html pages, style.css, site.js, the logos and photos
 - apps-script/Code.gs: the small script that sends form answers to your Google Sheet and emails each person a confirmation
 - tools/build.py: rebuilds every page from one file, so the header and footer stay the same everywhere
-- robots.txt, sitemap.xml, netlify.toml: help Google find the site and Netlify serve it
+- vercel.json: tells Vercel to serve pages without .html (milkvillage.ng/village, not /village.html)
+- robots.txt, sitemap.xml: help Google find the site
 - 404.html: the page people see if a link is broken
 
 There are four parts. Do Part 2 first, then Part 1, then Part 3. It takes about an hour.

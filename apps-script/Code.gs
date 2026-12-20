@@ -89,7 +89,7 @@ function buildEmail(form, d) {
   let subject, blocks;
 
   if (form === 'meeting') {
-    const invite = SITE + '/meeting.html' + (slug(d.name) ? '#from-' + slug(d.name) : '');
+    const invite = SITE + '/meeting' + (slug(d.name) ? '#from-' + slug(d.name) : '');
     subject = "You're registered for the Milk Village Meeting";
     blocks = [
       ['p', 'Hi ' + name + ','],
@@ -102,7 +102,7 @@ function buildEmail(form, d) {
         'Bring a sister. Send this link to a friend who is pregnant or has a new baby: ' + invite
       ]],
       join,
-      ['p', 'If you are worried about your baby right now, please do not wait for the meeting. Check the danger signs and go to the hospital or clinic today: ' + SITE + '/danger.html'],
+      ['p', 'If you are worried about your baby right now, please do not wait for the meeting. Check the danger signs and go to the hospital or clinic today: ' + SITE + '/danger'],
       ['p', 'See you there,\nDr Fikayo and the Milk Village team']
     ];
   } else if (form === 'omugwo') {
