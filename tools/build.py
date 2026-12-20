@@ -1,0 +1,512 @@
+PAGES = [("index.html", "Home"), ("learn.html", "Learn"), ("village.html", "The Village"),
+         ("omugwo.html", "Omugwo"), ("market.html", "Village Market"),
+         ("meeting.html", "First meeting"), ("about.html", "About"), ("danger.html", "Danger signs")]
+
+import sys
+LIVE = "--live" in sys.argv
+SHORT = {
+ "index.html": "A free WhatsApp community for pregnant women and new mums in Nigeria. Clear answers on breastfeeding and newborn care from doctors, and support from mums who understand.",
+ "learn.html": "Breastfeeding, newborn care, food for mum, myths and going back to work: what the Milk Village covers, and answers to common questions.",
+ "village.html": "How the Milk Village WhatsApp community runs: Morning Gist, The Gate is Open, Village Square, the Friday Milk Village Meeting and house rules.",
+ "omugwo.html": "Omugwo by Village Sisters: free pairing with a mum a few months ahead, or book a trained Village Sister to help at home. Join the waitlist.",
+ "market.html": "The Village Market: checked businesses for cleaning, cooked meals, laundry, nannies and mum's health, with member discounts. Join the waitlist.",
+ "meeting.html": "Register for the first Milk Village Meeting, a free live session with doctors on your baby's first two weeks.",
+ "about.html": "Meet Dr Fikayo, the medical doctor behind the Milk Village, and what the community stands by.",
+ "danger.html": "Danger signs in young babies: the signs that mean going to the hospital or clinic today, and what to do on the way.",
+ "404.html": "Page not found.",
+}
+CUR = {"p": "index.html"}
+def head(title, desc):
+    short = SHORT.get(CUR["p"], "")
+    url = "https://milkvillage.ng/" + ("" if CUR["p"] == "index.html" else CUR["p"])
+    search = "" if LIVE else f'<meta name="claude:search" content="{desc}">\n'
+    return f'''<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+{search}<meta name="description" content="{short}">
+<link rel="icon" href="symbol.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{short}">
+<meta property="og:url" content="{url}">
+<meta property="og:image" content="https://milkvillage.ng/p3.jpg">
+<meta name="theme-color" content="#0F5C5A">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=3">
+</head>
+<body>
+'''
+
+def header(cur):
+    links = []
+    for href, label in PAGES[1:]:
+        cls = ' class="dlink"' if href == "danger.html" else ""
+        ac = ' aria-current="page"' if href == cur else ""
+        links.append(f'<a{cls} href="{href}"{ac}>{label}</a>')
+    return f'''<header>
+<div class="wrap">
+<a class="logo" href="index.html" aria-label="The Milk Village home"><img src="logo.svg" alt="The Milk Village NG"></a>
+<nav class="main" id="main-nav" aria-label="Main">
+{chr(10).join(links)}
+</nav>
+<a class="btn c wa hjoin" href="#join">Join the Village</a>
+<button class="menu" id="menu-btn" type="button" aria-expanded="false" aria-controls="main-nav"><i aria-hidden="true"></i><span class="lbl">Menu</span></button>
+</div>
+</header>
+'''
+
+def foot():
+    links = " ".join(f'<a href="{h}">{l}</a>' for h, l in PAGES)
+    return f'''<section class="join" id="join" aria-labelledby="join-h">
+<div class="wrap">
+<h2 id="join-h">Join the Village</h2>
+<p>Free tips every morning, answers every evening, and a place full of mums who get it.</p>
+<a class="btn c wa" href="#join">Join on WhatsApp</a>
+<p class="alt">Or follow us on Instagram: @themilkvillage.ng</p>
+</div>
+</section>
+<footer>
+<div class="wrap">
+<img src="symbol.svg" alt="The Milk Village symbol">
+<nav aria-label="Footer">{links}</nav>
+<p>Contact: hello@milkvillage.ng · Instagram: @themilkvillage.ng</p>
+<p class="note">Everything on this site is general health education. It is not a diagnosis and doesn't replace your own doctor, nurse or midwife. © 2027 The Milk Village</p>
+</div>
+</footer>
+<script src="site.js?v=3"></script>
+</body>
+</html>
+'''
+
+def phead(h1, lede, pill=None, cta=None):
+    cls = "pill big" if pill == "In the works" else "pill"
+    p = f'<span class="{cls}">{pill}</span>\n' if pill else ""
+    return f'''<section class="phead">
+<div class="wrap">
+{p}<h1>{h1}</h1>
+<p class="lede">{lede}</p>
+{f'<div class="cta" style="margin-top:26px"><a class="btn c" href="#waitlist">{cta}</a></div>' if cta else ''}
+</div>
+</section>
+'''
+
+body = {}
+
+body["index.html"] = ('The Milk Village', 'Home page of The Milk Village, a free WhatsApp breastfeeding and newborn care community for Nigerian mums led by a medical doctor. Visitors see a photo collage of mothers and babies, key breastfeeding figures, links to learn, see how the village works and register for the first live meeting, and a preview of the planned Omugwo support, the Village Market, the professionals panel and Ask the village. Cream, deep teal and coral multi-page website.', '''<section class="hero">
+<div class="wrap">
+<div>
+<span class="pill">Free WhatsApp community for Nigerian mums</span>
+<h1>Feeding your baby shouldn't feel like guesswork.</h1>
+<p class="lede">The Milk Village is a community for pregnant women and new mums in Nigeria. Get clear answers on breastfeeding and newborn care from a medical doctor, and support from mums who understand.</p>
+<div class="cta"><a class="btn c wa" href="#join">Join the Village (free)</a><a class="btn o" href="meeting.html">Register for the first meeting</a></div>
+</div>
+<figure class="art">
+<div class="dot" aria-hidden="true"></div>
+<div class="collage">
+<img class="a" src="p3.jpg" alt="A mother in a red dress breastfeeding her baby on a sofa">
+<img class="b" src="p2.jpg" alt="A mother in a headwrap cuddling her baby wrapped in a soft blanket">
+<img class="c" src="p1.jpg" alt="A baby breastfeeding while looking up at the camera">
+<img class="d" src="p4.jpg" alt="A mother looking down at her newborn as he feeds">
+</div>
+<figcaption>Photos: Andrae Ricketts, Eibner Saliba and Luiza Braun on Unsplash</figcaption>
+</figure>
+</div>
+</section>
+
+<section class="gap" aria-labelledby="gap-h">
+<div class="wrap">
+<h2 id="gap-h">Most mums know breastfeeding is good. Real life gets in the way.</h2>
+<div class="stats">
+<div class="stat"><b>9 in 10</b><i></i><p>Nigerian mothers breastfeed their babies</p></div>
+<div class="stat"><b>36%</b><i></i><p>of babies are put to the breast within an hour of birth</p></div>
+<div class="stat"><b>29%</b><i></i><p>get breast milk alone for the first six months</p></div>
+</div>
+<p style="max-width:40em">Pain, worry about supply, going back to work, family pressure and advice that sounds right but isn't. That's what we talk about here.</p>
+<p style="margin-top:18px"><small>Source: Nigeria Demographic and Health Survey 2023-24, reported by UNICEF Nigeria, August 2025.</small></p>
+</div>
+</section>
+
+<section aria-labelledby="doors-h">
+<div class="wrap">
+<h2 id="doors-h">Start here</h2>
+<div class="doors">
+<a class="door" href="learn.html"><span aria-hidden="true">📚</span><h3>Learn</h3><p>Breastfeeding, newborn care, food for mum, myths and going back to work.</p><em>What we cover</em></a>
+<a class="door" href="village.html"><span aria-hidden="true">🏡</span><h3>The Village</h3><p>How the WhatsApp group runs, from the 9am Morning Gist to the Friday meeting.</p><em>How it works</em></a>
+<a class="door" href="meeting.html"><span aria-hidden="true">📅</span><h3>First meeting</h3><p>A free live session on your baby's first two weeks. Bring a sister along.</p><em>Register now</em></a>
+</div>
+</div>
+</section>
+
+<section class="alt-bg" aria-labelledby="soon-h">
+<div class="wrap">
+<span class="soon">In the works</span>
+<h2 id="soon-h">What's next in the village</h2>
+<p class="lede">The village is growing past feeding advice. Here's what we're planning for mums in 2027. Join a waitlist to help shape it.</p>
+<div class="cards4">
+<a class="door" href="omugwo.html"><span aria-hidden="true">🤝</span><h3>Omugwo</h3><p>Free pairing with a Village Sister who checks in on you, or book a trained Village Sister to cook, clean and help at home.</p><em>Join the waitlist</em></a>
+<a class="door" href="market.html"><span aria-hidden="true">🛍️</span><h3>Village Market</h3><p>Checked businesses for cleaning, cooked meals, laundry, nannies and more, with discounts for village members.</p><em>Join the waitlist</em></a>
+<div class="door"><span aria-hidden="true">🩺</span><h3>Our professionals</h3><p>Doctors, a neonatologist, midwives, nutritionists and physiotherapists taking turns at the Friday Milk Village Meeting.</p><em>Panel announced soon</em></div>
+<div class="door"><span aria-hidden="true">💬</span><h3>Ask the village</h3><p>The best answers from Village Square, saved on this site so you can search them any time.</p><em>Opening after launch</em></div>
+</div>
+</div>
+</section>
+
+<section class="strip" aria-labelledby="strip-h">
+<div class="wrap">
+<h2 id="strip-h">Worried about your baby right now?</h2>
+<a class="btn" href="danger.html">See the danger signs</a>
+</div>
+</section>
+''')
+
+body["learn.html"] = ('Learn: The Milk Village', 'Learn page of The Milk Village, a breastfeeding and newborn care community for Nigerian mums. It lists the five topics the community covers, with sample questions for each, and answers common questions about joining. Cards and an accordion of questions on a cream, teal and coral page.', phead("What you'll learn in the village", "Clear, evidence-based answers, explained for real Nigerian homes. These are the five things we talk about most.") + '''
+<section>
+<div class="wrap">
+<div class="topics" id="topics"></div>
+</div>
+</section>
+
+<section class="faq alt-bg" aria-labelledby="faq-h">
+<div class="wrap">
+<h2 id="faq-h">Questions mums ask us</h2>
+<div class="list" id="faq"></div>
+</div>
+</section>
+''')
+
+body["village.html"] = ('The Village: The Milk Village', 'The Village page explains how The Milk Village WhatsApp community runs: a daily timetable from the 9am Village Morning Gist to the 8pm Village Square, the Friday Milk Village Meeting, Saturday Village Stories, the weekday themes and the house rules. Timeline and cards on a cream, teal and coral page.', phead("How the village works", "The Milk Village lives on WhatsApp. It opens at set times, so it stays calm and every question gets answered.") + '''
+<section aria-labelledby="day-h">
+<div class="wrap">
+<h2 id="day-h" style="margin-bottom:32px">A week in the village</h2>
+<ol class="steps" id="steps"></ol>
+</div>
+</section>
+
+<section class="alt-bg" aria-labelledby="gist-h">
+<div class="wrap">
+<h2 id="gist-h">Morning Gist themes</h2>
+<p class="lede">Each weekday morning has its own theme, so you know what's coming.</p>
+<div class="week" id="week"></div>
+</div>
+</section>
+
+<section aria-labelledby="rules-h">
+<div class="wrap">
+<h2 id="rules-h">House rules</h2>
+<ul class="rules">
+<li>Be kind. Every mum here is doing her best, whatever way she feeds her baby.</li>
+<li>Keep questions to the open hours, so nothing gets missed.</li>
+<li>No adverts or selling, including formula, bottles and herbal mixtures.</li>
+<li>Keep what mums share in the group private. Don't screenshot or forward it.</li>
+<li>We can't diagnose your baby online. If you see a danger sign, go to the hospital first.</li>
+<li>Questions that need privacy can go to the admin by direct message.</li>
+</ul>
+</div>
+</section>
+''')
+
+body["meeting.html"] = ('First meeting: The Milk Village', 'Registration page for the first Milk Village Meeting, a free live session with a medical doctor on a baby\'s first two weeks. Visitors fill a short form, then join the WhatsApp community and send a Bring a Sister invite link to a friend. Cream, teal and coral page with a form.', phead("The first Milk Village Meeting", "Your baby's first two weeks: what's normal and what isn't. Bring your questions and get answers live from Dr Fikayo.", "Free live session") + '''
+<section class="meet" id="register">
+<div class="wrap">
+<div>
+<span class="when">Friday, 8pm · date shared with everyone who registers</span>
+<p>We'll cover:</p>
+<ul>
+<li>Feeding in the first days, and knowing your baby is getting enough</li>
+<li>Jaundice, cord care and sleep</li>
+<li>The signs that mean hospital today</li>
+</ul>
+<div class="sis">
+<h3>Bring a sister to the village</h3>
+<p>Know someone who's pregnant or just had a baby? Register yourself, then send her your own invite link. It opens straight to this form.</p>
+</div>
+</div>
+<div>
+<p id="invited" role="status"></p>
+<form id="reg" data-form="meeting" novalidate>
+<input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+
+<label for="f-name">First name<input id="f-name" name="name" autocomplete="given-name" required></label>
+<label for="f-wa">WhatsApp number<input id="f-wa" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="080..." required></label>
+<label for="f-stage">Where are you now?<select id="f-stage" name="stage" required><option value="">Choose one</option><option>Pregnant</option><option>Baby 0 to 6 months</option><option>Baby 6 to 12 months</option><option>Helping a mum (partner, family, friend)</option></select></label>
+<label for="f-want">What do you most want help with?<select id="f-want" name="want" required><option value="">Choose one</option><option>Breastfeeding</option><option>Newborn care</option><option>Food for mum</option><option>Going back to work</option><option>Something else</option></select></label>
+<label for="f-src">How did you hear about us?<select id="f-src" name="source"><option value="">Choose one</option><option>A friend or sister</option><option>Instagram</option><option>WhatsApp</option><option>Clinic or hospital</option><option>Church or mosque</option><option>Other</option></select></label>
+<label for="f-sis">Bringing a sister? <small>Her first name (optional)</small><input id="f-sis" name="sister"></label>
+<label class="tick" for="f-ok"><input id="f-ok" name="consent" value="yes" type="checkbox" required> I agree for The Milk Village to contact me on WhatsApp about the meeting and the community.</label>
+<button class="btn c" type="submit">Register for the meeting</button>
+<p class="draft">Draft site: answers are not saved yet.</p>
+</form>
+<div class="done" id="done" role="status">
+<h3>You're registered, <span id="d-name"></span>.</h3>
+<p>The meeting link is shared in the village. Join the WhatsApp community now so you don't miss it.</p>
+<div class="row"><a class="btn c wa" href="#join">Join the Village on WhatsApp</a></div>
+<h3 style="font-size:22px;margin:26px 0 8px">Bring a sister</h3>
+<p style="margin-bottom:14px">Send her your own invite link. It opens straight to this form.</p>
+<div class="row"><a class="btn o" id="wa-inv" href="meeting.html">Send invite on WhatsApp</a><button class="btn o" type="button" id="copy">Copy invite link</button></div>
+<p id="copied" style="margin:14px 0 0;font-size:15px"></p>
+</div>
+</div>
+</div>
+</section>
+''')
+
+body["danger.html"] = ('Danger signs: The Milk Village', 'Danger signs page of The Milk Village listing seven warning signs in young babies that mean going to the hospital or clinic today, and what to do on the way. Numbered cards on a coral page with teal text.', '''<section class="danger" aria-labelledby="danger-h">
+<div class="wrap grid">
+<div>
+<h1 id="danger-h">Danger signs in young babies</h1>
+<p class="lead">If your baby shows any one of these signs, go to the hospital or clinic today. Don't wait for a reply online, and don't wait to see if it passes.</p>
+<h2 style="font-size:26px;margin-top:36px">What to do</h2>
+<ol class="todo">
+<li>Go to the nearest hospital or clinic today.</li>
+<li>Don't give herbs, glucose water or medicines first.</li>
+<li>Keep your baby warm on the way, skin to skin if you can.</li>
+<li>Keep breastfeeding on the way if your baby can feed.</li>
+</ol>
+</div>
+<ol class="signs" id="signs"></ol>
+</div>
+</section>
+''')
+
+body["about.html"] = ('About: The Milk Village', 'About page of The Milk Village introducing Dr Fikayo, the medical doctor who leads this breastfeeding and newborn care community for Nigerian mums, and the three things the community stands by. Cream, teal and coral page with a round photo frame.', '''<section class="about" aria-labelledby="about-h">
+<div class="wrap">
+<div class="photo">Photo of Dr Fikayo goes here</div>
+<div>
+<span class="pill">About</span>
+<h1 id="about-h">Meet Dr Fikayo</h1>
+<p>I'm a medical doctor trained at the College of Medicine, University of Lagos. I started the Milk Village because I kept meeting mothers who wanted to breastfeed, tried hard, and still got stuck, often because of advice that was out of date or simply wrong.</p>
+<p>Here, I share what the evidence says, explained for real Nigerian homes. When I don't know something, I'll say so, check, and come back with a proper answer.</p>
+</div>
+</div>
+</section>
+
+<section class="alt-bg" aria-labelledby="vals-h">
+<div class="wrap">
+<h2 id="vals-h">What we stand by</h2>
+<div class="vals">
+<div><h3>Evidence first</h3><p>We follow current guidance and say where it comes from. If the advice changes, we change with it.</p></div>
+<div><h3>No judgement</h3><p>Breastfeeding, formula or both, every mum is welcome and every question is a fair one.</p></div>
+<div><h3>No formula adverts</h3><p>We don't promote formula, bottles or teats. Any paid partnership is clearly labelled.</p></div>
+</div>
+</div>
+</section>
+''')
+
+body["omugwo.html"] = ('Omugwo: The Milk Village', 'Omugwo page of The Milk Village, a support programme still in concept, with an open waitlist, with two options: free Village Sister pairing, where a mum a few months ahead checks in weekly, and paid home help, where a trained Village Sister comes to cook, clean, do laundry and help with the baby, priced by services and duration. Includes a request builder and sign-up of interest. Cream, teal and coral page.', phead("Omugwo, by Village Sisters", "In many Nigerian homes, a mother or aunty comes after the baby arrives to cook, clean and let the new mum rest. Omugwo is our version of that care, for every mum in the village, including mums with no one to come.", "In the works", "Join the Omugwo waitlist") + """
+<section aria-labelledby="ways-h">
+<div class="wrap">
+<p class="concept">Omugwo is a concept we're shaping with mums. The details below are our plan, and they may change as we hear from people on the waitlist.</p>
+<h2 id="ways-h">Two ways Omugwo will help</h2>
+<div class="ways">
+<a class="way" href="#pairing"><b>Free</b><h3>Village Sister pairing</h3><p>A mum a few months ahead of you checks in every week, listens and answers the everyday questions. Support by WhatsApp, for your first three months.</p><em>How pairing works</em></a>
+<a class="way hot" href="#booking"><b>Paid</b><h3>Book a Village Sister</h3><p>A trained Village Sister comes to your home to cook, clean, wash and help with the baby, so you can rest and feed. You choose the services and how long you need her.</p><em>How booking works</em></a>
+</div>
+</div>
+</section>
+
+<section class="alt-bg" id="pairing" aria-labelledby="pair-h">
+<div class="wrap">
+<span class="soon">Free</span>
+<h2 id="pair-h">Village Sister pairing</h2>
+<ol class="steps" style="margin-top:40px">
+<li><div class="t">Step 1</div><h3>Sign up</h3><p>Tell us your due date or your baby's age, and where you live.</p></li>
+<li><div class="t">Step 2</div><h3>Meet your Village Sister</h3><p>We pair you with a mum whose baby is a few months older than yours.</p></li>
+<li><div class="t">Step 3</div><h3>Weekly check-ins</h3><p>She messages you every week for your first three months, and you can message her too.</p></li>
+<li><div class="t">Step 4</div><h3>How are you, Mama?</h3><p>A short weekly question about you, not the baby. A hard week gets a private message from an admin.</p></li>
+</ol>
+<p class="lede" style="margin-top:28px">Pairing Sisters are village mums with a baby at least six months old. They volunteer, complete a short training with our doctors, know the danger signs, and keep what you share private.</p>
+</div>
+</section>
+
+<section id="booking" aria-labelledby="book-h">
+<div class="wrap">
+<span class="soon">Paid</span>
+<h2 id="book-h">Book a Village Sister</h2>
+<p class="lede">A Village Sister comes to your home and takes care of the house so you can take care of yourself and your baby. You pay for the services you choose and the time you need.</p>
+<h3 class="sub">What she can help with</h3>
+<div class="svc" id="svc"></div>
+<h3 class="sub">How long you can book her</h3>
+<div class="dur" id="dur"></div>
+<p class="lede">Your price depends on the services you pick and how long you book. Prices will be shared at launch.</p>
+</div>
+</section>
+
+<section class="alt-bg" aria-labelledby="trust-h">
+<div class="wrap two">
+<div>
+<h2 id="trust-h">Who comes to your home</h2>
+<p class="lede">Every paid Village Sister is checked and trained before her first booking. We:</p>
+<ol class="todo">
+<li>check her ID and home address</li>
+<li>speak to a guarantor and two past employers or references</li>
+<li>train her in newborn safety: safe sleep, hand washing, cord care and the danger signs</li>
+<li>train her to support breastfeeding, never to push bottles or herbal mixtures</li>
+</ol>
+<p class="lede">After each booking you rate her, and we act on every complaint.</p>
+</div>
+<div>
+<h2>What she won't do</h2>
+<ul class="rules one no">
+<li>give your baby medicine, herbs, water or glucose</li>
+<li>bathe or care for a sick baby in place of a doctor</li>
+<li>replace your doctor, nurse or midwife</li>
+<li>take your baby out of the house without you</li>
+</ul>
+<p class="lede">A Village Sister is help at home. If she sees a danger sign, she tells you to go to the hospital straight away.</p>
+</div>
+</div>
+</section>
+
+<section id="waitlist" aria-labelledby="int-h">
+<div class="wrap two">
+<div>
+<h2 id="int-h">Join the Omugwo waitlist</h2>
+<p class="lede">Tell us which part of Omugwo you'd use. Your answers help us decide what to build first, and you'll be the first to hear when it opens. If you'd book a Village Sister, pick the services and time you'd need. That tells us what to price.</p>
+</div>
+<div>
+<form class="interest" id="om-form" data-form="omugwo" novalidate>
+<input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+
+<label>First name<input name="name" autocomplete="given-name" required></label>
+<label>WhatsApp number<input name="whatsapp" type="tel" inputmode="tel" placeholder="080..." required></label>
+<label>Area or city<input name="area" placeholder="e.g. Surulere, Lagos" required></label>
+<label>I want to<select name="role" id="om-role" required><option value="">Choose one</option><option value="pair">Get a free Village Sister pairing</option><option value="book">Book a Village Sister to help at home</option><option value="join">Become a Village Sister</option></select></label>
+<fieldset class="pick" id="om-pick" hidden>
+<legend>Services I need</legend>
+<div class="checks" id="om-svc"></div>
+<label>For how long?<select name="duration" id="om-dur"><option value="">Choose one</option></select></label>
+<p class="sum" id="om-sum"></p>
+</fieldset>
+<label class="tick"><input type="checkbox" name="consent" value="yes" required> I agree for The Milk Village to contact me on WhatsApp about the Omugwo waitlist.</label>
+<button class="btn c" type="submit">Join the waitlist</button>
+<p class="draft">Draft site: answers are not saved yet.</p>
+</form>
+<div class="done thanks" role="status"><h3>You're on the waitlist.</h3><p>We'll message you on WhatsApp as Omugwo takes shape. Join the village now so you hear about it first.</p><a class="btn c wa" href="#join">Join the Village</a></div>
+</div>
+</div>
+</section>
+""")
+
+body["market.html"] = ('Village Market: The Milk Village', 'Village Market page of The Milk Village, a directory of checked businesses still in concept, with waitlists for mums and businesses, that help new mums at home, such as cleaning, cooked meals, laundry, nannies and postpartum physio. Explains categories, what is not allowed, how businesses are checked, where listings appear, member discounts, plans for businesses and a business interest form. Cream, teal and coral page.', phead("Village Market", "Checked businesses that make the first months easier: someone to clean, cook, wash or watch the baby while you rest. Every business is checked by our team before it gets in.", "In the works", "Join the Market waitlist") + '''
+<section aria-labelledby="cat-h">
+<div class="wrap">
+<p class="concept">The Village Market is a concept we're shaping with mums and local businesses. The details below are our plan, and they may change as we hear from people on the waitlist.</p>
+<h2 id="cat-h">What you'll find</h2>
+<div class="cats" id="cats"></div>
+</div>
+</section>
+
+<section class="alt-bg" aria-labelledby="out-h">
+<div class="wrap two">
+<div>
+<h2 id="out-h">What you won't find</h2>
+<p class="lede">Some products don't belong in a village built around breastfeeding and safe care. We won't list:</p>
+<ul class="rules one no">
+<li>formula, feeding bottles or teats, in line with the international code on marketing breast-milk substitutes</li>
+<li>herbal mixtures, teas or supplements that claim to boost milk or treat illness</li>
+<li>anything that promises to cure or treat a baby or a mum</li>
+<li>businesses that ask members for payment before any service and give nothing back when it goes wrong</li>
+</ul>
+</div>
+<div>
+<h2>The Village approved badge</h2>
+<p class="lede">Before a business is listed, our team:</p>
+<ol class="todo">
+<li>confirms its registration, address and phone number</li>
+<li>speaks to at least two past customers</li>
+<li>tries the service or product ourselves</li>
+<li>gets the owner to agree to the village rules</li>
+</ol>
+<p class="lede">Businesses are checked again every six months. A business that gets repeated complaints from members is removed.</p>
+</div>
+</div>
+</section>
+
+<section class="alt-bg" aria-labelledby="where-h">
+<div class="wrap">
+<h2 id="where-h">How the Market will work for mums</h2>
+<div class="vals six">
+<div><h3>On this website</h3><p>A Market page sorted by need, with each business's area, prices and how to book.</p></div>
+<div><h3>In the WhatsApp village</h3><p>One Market post on Saturday mornings with three to five businesses. No selling in the group at any other time.</p></div>
+<div><h3>Member discounts</h3><p>Every listed business gives village members a discount or extra, such as a first clean at a lower price.</p></div>
+<div><h3>If something goes wrong</h3><p>Tell an admin. We follow it up with the business and use your report when we review the listing.</p></div>
+<div><h3>Clearly labelled</h3><p>Paid placements and sponsored meetings are always marked as paid. Any business linked to the Milk Village team says so on its listing.</p></div>
+<div><h3>Starting in Lagos</h3><p>The first businesses will be in Lagos. Other cities will follow as the village grows.</p></div>
+</div>
+</div>
+</section>
+
+<section aria-labelledby="biz-h">
+<div class="wrap">
+<h2 id="biz-h">For businesses</h2>
+<p class="lede">Reach pregnant women and new mums at the moment they need you. There are three ways to be part of the Market. Prices will be shared at launch.</p>
+<div class="tiers">
+<div><b>Listing</b><h3>Village approved</h3><p>Your business on the Market page with the Village approved badge, your area, prices and booking details.</p></div>
+<div class="hot"><b>Listing plus</b><h3>Featured</h3><p>Everything in Listing, plus a place in the Saturday Market post in the WhatsApp village.</p></div>
+<div><b>Partnership</b><h3>Sponsor</h3><p>Sponsor a Milk Village Meeting on a topic that fits your service, clearly labelled as sponsored.</p></div>
+</div>
+</div>
+</section>
+
+<section id="waitlist" class="alt-bg" aria-labelledby="mint-h">
+<div class="wrap two">
+<div>
+<h2 id="mint-h">Join the Market waitlist</h2>
+<p class="lede">Tell us what help you'd look for. The answers decide which businesses we bring in first.</p>
+<p class="lede"><a href="#biz-wait" style="color:var(--hl);font-weight:700">Run a business? Join the business waitlist</a></p>
+</div>
+<div>
+<form class="interest" data-form="market-mums" novalidate>
+<input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+
+<label>First name<input name="name" autocomplete="given-name" required></label>
+<label>WhatsApp number<input name="whatsapp" type="tel" inputmode="tel" placeholder="080..." required></label>
+<label>Area or city<input name="area" placeholder="e.g. Ikeja, Lagos" required></label>
+<fieldset class="pick"><legend>What would you look for?</legend><div class="checks" id="mk-need"></div></fieldset>
+<label class="tick"><input type="checkbox" name="consent" value="yes" required> I agree for The Milk Village to contact me on WhatsApp about the Village Market waitlist.</label>
+<button class="btn c" type="submit">Join the waitlist</button>
+<p class="draft">Draft site: answers are not saved yet.</p>
+</form>
+<div class="done thanks" role="status"><h3>You're on the waitlist.</h3><p>We'll message you as the Market takes shape.</p><a class="btn c wa" href="#join">Join the Village</a></div>
+</div>
+</div>
+</section>
+
+<section id="biz-wait" aria-labelledby="bint-h">
+<div class="wrap two">
+<div>
+<h2 id="bint-h">Business waitlist</h2>
+<p class="lede">Want your business in the Market? Tell us about it. We'll contact you before launch to start the checks.</p>
+</div>
+<div>
+<form class="interest" data-form="market-business" novalidate>
+<input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+
+<label>Business name<input name="business" required></label>
+<label>Your name<input name="name" autocomplete="name" required></label>
+<label>WhatsApp number<input name="whatsapp" type="tel" inputmode="tel" placeholder="080..." required></label>
+<label>What do you offer?<select name="category" required><option value="">Choose one</option><option>Home help</option><option>Food</option><option>Baby care</option><option>Mum's health</option><option>Something else</option></select></label>
+<label>Area or city<input name="area" placeholder="e.g. Yaba, Lagos" required></label>
+<label class="tick"><input type="checkbox" name="consent" value="yes" required> I agree for The Milk Village to contact me about the Village Market.</label>
+<button class="btn c" type="submit">Join the business waitlist</button>
+<p class="draft">Draft site: answers are not saved yet.</p>
+</form>
+<div class="done thanks" role="status"><h3>You're on the business waitlist.</h3><p>We'll be in touch before the Market opens.</p></div>
+</div>
+</div>
+</section>
+''')
+
+body["404.html"] = ('Page not found: The Milk Village', 'Not found page.', phead("We can't find that page", "The link may be old or mistyped. Try the home page, or check the danger signs if you're worried about your baby.") + '''
+<section><div class="wrap cta"><a class="btn c" href="index.html">Go to the home page</a><a class="btn o" href="danger.html">See the danger signs</a></div></section>
+''')
+for href in [h for h, _ in PAGES] + ["404.html"]:
+    CUR["p"] = href
+    title, desc, main = body[href]
+    html = head(title, desc) + header(href) + "<main>\n" + main + "</main>\n" + foot()
+    open(href, "w").write(html)
+print("built")

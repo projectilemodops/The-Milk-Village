@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://milkvillage.ng/sitemap.xml

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>First meeting: The Milk Village</title>
+<meta name="description" content="Register for the first Milk Village Meeting, a free live session with doctors on your baby's first two weeks.">
+<link rel="icon" href="symbol.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="First meeting: The Milk Village">
+<meta property="og:description" content="Register for the first Milk Village Meeting, a free live session with doctors on your baby's first two weeks.">
+<meta property="og:url" content="https://milkvillage.ng/meeting.html">
+<meta property="og:image" content="https://milkvillage.ng/p3.jpg">
+<meta name="theme-color" content="#0F5C5A">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=3">
+</head>
+<body>
+<header>
+<div class="wrap">
+<a class="logo" href="index.html" aria-label="The Milk Village home"><img src="logo.svg" alt="The Milk Village NG"></a>
+<nav class="main" id="main-nav" aria-label="Main">
+<a href="learn.html">Learn</a>
+<a href="village.html">The Village</a>
+<a href="omugwo.html">Omugwo</a>
+<a href="market.html">Village Market</a>
+<a href="meeting.html" aria-current="page">First meeting</a>
+<a href="about.html">About</a>
+<a class="dlink" href="danger.html">Danger signs</a>
+</nav>
+<a class="btn c wa hjoin" href="#join">Join the Village</a>
+<button class="menu" id="menu-btn" type="button" aria-expanded="false" aria-controls="main-nav"><i aria-hidden="true"></i><span class="lbl">Menu</span></button>
+</div>
+</header>
+<main>
+<section class="phead">
+<div class="wrap">
+<span class="pill">Free live session</span>
+<h1>The first Milk Village Meeting</h1>
+<p class="lede">Your baby's first two weeks: what's normal and what isn't. Bring your questions and get answers live from Dr Fikayo.</p>
+
+</div>
+</section>
+
+<section class="meet" id="register">
+<div class="wrap">
+<div>
+<span class="when">Friday, 8pm · date shared with everyone who registers</span>
+<p>We'll cover:</p>
+<ul>
+<li>Feeding in the first days, and knowing your baby is getting enough</li>
+<li>Jaundice, cord care and sleep</li>
+<li>The signs that mean hospital today</li>
+</ul>
+<div class="sis">
+<h3>Bring a sister to the village</h3>
+<p>Know someone who's pregnant or just had a baby? Register yourself, then send her your own invite link. It opens straight to this form.</p>
+</div>
+</div>
+<div>
+<p id="invited" role="status"></p>
+<form id="reg" data-form="meeting" novalidate>
+<input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+
+<label for="f-name">First name<input id="f-name" name="name" autocomplete="given-name" required></label>
+<label for="f-wa">WhatsApp number<input id="f-wa" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="080..." required></label>
+<label for="f-stage">Where are you now?<select id="f-stage" name="stage" required><option value="">Choose one</option><option>Pregnant</option><option>Baby 0 to 6 months</option><option>Baby 6 to 12 months</option><option>Helping a mum (partner, family, friend)</option></select></label>
+<label for="f-want">What do you most want help with?<select id="f-want" name="want" required><option value="">Choose one</option><option>Breastfeeding</option><option>Newborn care</option><option>Food for mum</option><option>Going back to work</option><option>Something else</option></select></label>
+<label for="f-src">How did you hear about us?<select id="f-src" name="source"><option value="">Choose one</option><option>A friend or sister</option><option>Instagram</option><option>WhatsApp</option><option>Clinic or hospital</option><option>Church or mosque</option><option>Other</option></select></label>
+<label for="f-sis">Bringing a sister? <small>Her first name (optional)</small><input id="f-sis" name="sister"></label>
+<label class="tick" for="f-ok"><input id="f-ok" name="consent" value="yes" type="checkbox" required> I agree for The Milk Village to contact me on WhatsApp about the meeting and the community.</label>
+<button class="btn c" type="submit">Register for the meeting</button>
+<p class="draft">Draft site: answers are not saved yet.</p>
+</form>
+<div class="done" id="done" role="status">
+<h3>You're registered, <span id="d-name"></span>.</h3>
+<p>The meeting link is shared in the village. Join the WhatsApp community now so you don't miss it.</p>
+<div class="row"><a class="btn c wa" href="#join">Join the Village on WhatsApp</a></div>
+<h3 style="font-size:22px;margin:26px 0 8px">Bring a sister</h3>
+<p style="margin-bottom:14px">Send her your own invite link. It opens straight to this form.</p>
+<div class="row"><a class="btn o" id="wa-inv" href="meeting.html">Send invite on WhatsApp</a><button class="btn o" type="button" id="copy">Copy invite link</button></div>
+<p id="copied" style="margin:14px 0 0;font-size:15px"></p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<section class="join" id="join" aria-labelledby="join-h">
+<div class="wrap">
+<h2 id="join-h">Join the Village</h2>
+<p>Free tips every morning, answers every evening, and a place full of mums who get it.</p>
+<a class="btn c wa" href="#join">Join on WhatsApp</a>
+<p class="alt">Or follow us on Instagram: @themilkvillage.ng</p>
+</div>
+</section>
+<footer>
+<div class="wrap">
+<img src="symbol.svg" alt="The Milk Village symbol">
+<nav aria-label="Footer"><a href="index.html">Home</a> <a href="learn.html">Learn</a> <a href="village.html">The Village</a> <a href="omugwo.html">Omugwo</a> <a href="market.html">Village Market</a> <a href="meeting.html">First meeting</a> <a href="about.html">About</a> <a href="danger.html">Danger signs</a></nav>
+<p>Contact: hello@milkvillage.ng · Instagram: @themilkvillage.ng</p>
+<p class="note">Everything on this site is general health education. It is not a diagnosis and doesn't replace your own doctor, nurse or midwife. © 2027 The Milk Village</p>
+</div>
+</footer>
+<script src="site.js?v=3"></script>
+</body>
+</html>
