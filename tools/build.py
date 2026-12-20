@@ -232,6 +232,7 @@ body["meeting.html"] = ('First meeting: The Milk Village', 'Registration page fo
 
 <label for="f-name">First name<input id="f-name" name="name" autocomplete="given-name" required></label>
 <label for="f-wa">WhatsApp number<input id="f-wa" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="080..." required></label>
+<label for="f-email">Email <small>(optional, for your confirmation email)</small><input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com"></label>
 <label for="f-stage">Where are you now?<select id="f-stage" name="stage" required><option value="">Choose one</option><option>Pregnant</option><option>Baby 0 to 6 months</option><option>Baby 6 to 12 months</option><option>Helping a mum (partner, family, friend)</option></select></label>
 <label for="f-want">What do you most want help with?<select id="f-want" name="want" required><option value="">Choose one</option><option>Breastfeeding</option><option>Newborn care</option><option>Food for mum</option><option>Going back to work</option><option>Something else</option></select></label>
 <label for="f-src">How did you hear about us?<select id="f-src" name="source"><option value="">Choose one</option><option>A friend or sister</option><option>Instagram</option><option>WhatsApp</option><option>Clinic or hospital</option><option>Church or mosque</option><option>Other</option></select></label>
@@ -242,7 +243,7 @@ body["meeting.html"] = ('First meeting: The Milk Village', 'Registration page fo
 </form>
 <div class="done" id="done" role="status">
 <h3>You're registered, <span id="d-name"></span>.</h3>
-<p>The meeting link is shared in the village. Join the WhatsApp community now so you don't miss it.</p>
+<p>The meeting link is shared in the village. Join the WhatsApp community now so you don't miss it. If you gave us your email, check your inbox for a confirmation.</p>
 <div class="row"><a class="btn c wa" href="#join">Join the Village on WhatsApp</a></div>
 <h3 style="font-size:22px;margin:26px 0 8px">Bring a sister</h3>
 <p style="margin-bottom:14px">Send her your own invite link. It opens straight to this form.</p>
@@ -373,6 +374,7 @@ body["omugwo.html"] = ('Omugwo: The Milk Village', 'Omugwo page of The Milk Vill
 
 <label>First name<input name="name" autocomplete="given-name" required></label>
 <label>WhatsApp number<input name="whatsapp" type="tel" inputmode="tel" placeholder="080..." required></label>
+<label>Email <small>(optional, for your confirmation email)</small><input name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com"></label>
 <label>Area or city<input name="area" placeholder="e.g. Surulere, Lagos" required></label>
 <label>I want to<select name="role" id="om-role" required><option value="">Choose one</option><option value="pair">Get a free Village Sister pairing</option><option value="book">Book a Village Sister to help at home</option><option value="join">Become a Village Sister</option></select></label>
 <fieldset class="pick" id="om-pick" hidden>
@@ -465,6 +467,7 @@ body["market.html"] = ('Village Market: The Milk Village', 'Village Market page 
 
 <label>First name<input name="name" autocomplete="given-name" required></label>
 <label>WhatsApp number<input name="whatsapp" type="tel" inputmode="tel" placeholder="080..." required></label>
+<label>Email <small>(optional, for your confirmation email)</small><input name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com"></label>
 <label>Area or city<input name="area" placeholder="e.g. Ikeja, Lagos" required></label>
 <fieldset class="pick"><legend>What would you look for?</legend><div class="checks" id="mk-need"></div></fieldset>
 <label class="tick"><input type="checkbox" name="consent" value="yes" required> I agree for The Milk Village to contact me on WhatsApp about the Village Market waitlist.</label>
@@ -489,6 +492,7 @@ body["market.html"] = ('Village Market: The Milk Village', 'Village Market page 
 <label>Business name<input name="business" required></label>
 <label>Your name<input name="name" autocomplete="name" required></label>
 <label>WhatsApp number<input name="whatsapp" type="tel" inputmode="tel" placeholder="080..." required></label>
+<label>Email <small>(optional, for your confirmation email)</small><input name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com"></label>
 <label>What do you offer?<select name="category" required><option value="">Choose one</option><option>Home help</option><option>Food</option><option>Baby care</option><option>Mum's health</option><option>Something else</option></select></label>
 <label>Area or city<input name="area" placeholder="e.g. Yaba, Lagos" required></label>
 <label class="tick"><input type="checkbox" name="consent" value="yes" required> I agree for The Milk Village to contact me about the Village Market.</label>

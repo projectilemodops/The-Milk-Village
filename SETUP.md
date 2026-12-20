@@ -2,7 +2,7 @@
 
 What's in this repository
 - The website: index.html and the other .html pages, style.css, site.js, the logos and photos
-- apps-script/Code.gs: the small script that sends form answers to your Google Sheet
+- apps-script/Code.gs: the small script that sends form answers to your Google Sheet and emails each person a confirmation
 - tools/build.py: rebuilds every page from one file, so the header and footer stay the same everywhere
 - robots.txt, sitemap.xml, netlify.toml: help Google find the site and Netlify serve it
 - 404.html: the page people see if a link is broken
@@ -19,7 +19,7 @@ There are four parts. Do Part 2 first, then Part 1, then Part 3. It takes about 
    - Description: Milk Village forms
    - Execute as: Me
    - Who has access: Anyone
-   Click Deploy. Google will ask you to authorise it. Choose your account, click Advanced, then "Go to ... (unsafe)", then Allow. (It says unsafe only because you wrote the script yourself and Google hasn't reviewed it.)
+   Click Deploy. Google will ask you to authorise it, including permission to send email as you. Choose your account, click Advanced, then "Go to ... (unsafe)", then Allow. (It says unsafe only because you wrote the script yourself and Google hasn't reviewed it.)
 5. Copy the "Web app URL". It ends in /exec.
 6. On GitHub, open site.js and click the pencil icon to edit it. Near the top, find this line:
      const SHEET_URL='';
@@ -27,9 +27,18 @@ There are four parts. Do Part 2 first, then Part 1, then Part 3. It takes about 
      const SHEET_URL='https://script.google.com/macros/s/AKfy.../exec';
    Click Commit changes. If the site is already on Netlify, it updates by itself.
 
-When someone fills a form, a new row appears in your sheet. Each form gets its own tab: meeting, omugwo, market-mums and market-business. The tabs appear the first time each form is used.
+When someone fills a form, a new row appears in your sheet. If they gave an email address, they get a thank-you email at once, and the last column of the row says "sent", "no email given" or why it failed. Each form gets its own tab: meeting, omugwo, market-mums and market-business. The tabs appear the first time each form is used.
 Once SHEET_URL is filled in, the "Draft site: answers are not saved yet" lines disappear by themselves.
 
+
+### Confirmation emails
+
+- The emails go out from the Google account that owns the sheet, under the name "The Milk Village". Replies go to hello@milkvillage.ng, so set that inbox up first, or change REPLY_TO at the top of the script.
+- To see a sample, choose testEmail in the function menu at the top of the Apps Script editor and click Run. A test email lands in your own inbox.
+- Google allows about 100 emails a day on a free Gmail account and about 1,500 a day on Google Workspace. Past that, the row says "failed" and the form answer is still saved.
+- To change the wording, edit the text inside buildEmail in the script, then use Deploy > Manage deployments > pencil icon > Version: New version > Deploy. This keeps the same web app URL.
+- To pause all emails, set SEND_EMAILS to false and deploy a new version.
+- When the meeting date is fixed, update MEETING_WHEN at the top of the script.
 
 ## PART 2. PUT THE SITE ON NETLIFY, CONNECTED TO GITHUB (10 minutes)
 
