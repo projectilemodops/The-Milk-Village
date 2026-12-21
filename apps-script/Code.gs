@@ -12,7 +12,7 @@
 const SITE = 'https://milkvillage.ng';
 const WHATSAPP = 'https://chat.whatsapp.com/H68yjnPQzK174qCr5yNC2F';
 const INSTAGRAM = 'https://instagram.com/themilkvillage.ng';
-const REPLY_TO = 'hello@milkvillage.ng';   // where replies to the emails go
+const REPLY_TO = 'milkvillage.ng@gmail.com';   // where replies to the emails go
 const FROM_NAME = 'The Milk Village';
 const MEETING_TITLE = "Your baby's first two weeks: what's normal, what's not, and when to worry";
 const MEETING_WHEN = 'Friday, 8pm (Nigeria time). We will send the exact date and the joining link before the day.';
