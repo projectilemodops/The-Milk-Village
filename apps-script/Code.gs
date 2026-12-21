@@ -14,7 +14,7 @@ const WHATSAPP = 'https://chat.whatsapp.com/H68yjnPQzK174qCr5yNC2F';
 const INSTAGRAM = 'https://instagram.com/themilkvillage.ng';
 const REPLY_TO = 'milkvillage.ng@gmail.com';   // where replies to the emails go
 const FROM_NAME = 'The Milk Village';
-const MEETING_TITLE = "Your baby's first two weeks: what's normal, what's not, and when to worry";
+const MEETING_TITLE = "Nobody told me: what every woman should know before, during and after having a baby";
 const MEETING_WHEN = 'Friday, 8pm (Nigeria time). We will send the exact date and the joining link before the day.';
 const SEND_EMAILS = true;                  // set to false to stop all emails
 // ----------------------------------------
@@ -99,10 +99,10 @@ function buildEmail(form, d) {
       ['list', [
         'Join the WhatsApp village, so you get the joining link and our daily tips.',
         'Reply to this email with any question you want the doctors to answer on the day.',
-        'Bring a sister. Send this link to a friend who is pregnant or has a new baby: ' + invite
+        'Bring a sister. Send this link to a woman who should hear this: ' + invite
       ]],
       join,
-      ['p', 'If you are worried about your baby right now, please do not wait for the meeting. Check the danger signs and go to the hospital or clinic today: ' + SITE + '/danger'],
+      ['p', 'If you or your baby are unwell right now, please do not wait for the meeting. See a doctor, or for a young baby check the danger signs and go to the hospital or clinic today: ' + SITE + '/danger'],
       ['p', 'See you there,\nDr Fikayo and the Milk Village team']
     ];
   } else if (form === 'omugwo') {
@@ -147,7 +147,7 @@ function buildEmail(form, d) {
     ];
   }
 
-  blocks.push(['small', "You're getting this email because you filled in a form on milkvillage.ng. The Milk Village shares general health education. It is not a diagnosis and doesn't replace your own doctor, nurse or midwife."]);
+  blocks.push(['small', "You're getting this email because you filled in a form on milkvillage.ng. The Milk Village is a community for women at every stage of motherhood and shares general health education. It is not a diagnosis and doesn't replace your own doctor, nurse or midwife."]);
   return { subject: subject, text: toText(blocks), html: toHtml(subject, blocks) };
 }
 

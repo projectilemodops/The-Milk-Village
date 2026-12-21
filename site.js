@@ -26,11 +26,14 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&hd.classList.contains('open'
 const fill=(id,html)=>{const el=$(id);if(el)el.innerHTML=html};
 
 const topics=[
+["🌱","Planning a family","Getting your body ready, checks worth doing, and when to see a doctor if pregnancy isn't happening.",["When should I start folic acid?","Which tests should we do before trying?","How long is too long to keep trying?"]],
+["🤰","Pregnancy","Antenatal care, eating well, warning signs, and getting ready for birth and breastfeeding.",["When should I book antenatal care?","Which pains in pregnancy are normal?","How do I prepare to breastfeed?"]],
 ["🤱","Breastfeeding","Latch, supply, sore nipples, and what to do when it isn't going to plan.",["Is my baby getting enough milk?","Why does feeding hurt?","How often should a newborn feed?"]],
-["👶","Newborn care","Cord care, jaundice, safe sleep, and the signs that mean hospital today.",["What's normal in the first two weeks?","How should my baby sleep?","When is yellow skin a worry?"]],
-["🍲","Mum's food","Eating well while breastfeeding, with food you already buy.",["Do I need special food to make milk?","Is pap or pepper soup enough?","What about fasting?"]],
-["🤔","Myth or fact","Water for newborns, pap at three months: what the evidence says.",["Does my baby need water in the heat?","Is the first yellow milk dirty?","Can cold milk give a baby catarrh?"]],
-["💼","Back to work","Expressing, storing milk without steady light, and keeping supply up.",["When should I start expressing?","How long does breast milk keep?","Who feeds my baby while I'm out?"]]];
+["👶","Babies and children","Newborn care, safe sleep, growth, and the signs that mean hospital today.",["What's normal in the first two weeks?","How should my baby sleep?","When is a fever a worry?"]],
+["💛","Your health","Recovery after birth, your body, your mood, and taking care of yourself too.",["How long does bleeding last after birth?","Is it baby blues or something more?","When can I exercise again?"]],
+["🍲","Food and nutrition","Eating well before, during and after pregnancy, with food you already buy.",["Do I need special food to make milk?","What should I avoid in pregnancy?","When should my baby start solids?"]],
+["🤔","Myth or fact","Water for newborns, pap at three months, and other advice: what the evidence says.",["Does my baby need water in the heat?","Is the first yellow milk dirty?","Can cold milk give a baby catarrh?"]],
+["💼","Work, money and home","Going back to work, expressing milk, childcare, and earning around your family.",["When should I start expressing?","How do I find childcare I can trust?","Can I earn without leaving home?"]]];
 fill('topics',topics.map(([e,h,p,q])=>`<article class="topic"><span aria-hidden="true">${e}</span><h3>${esc(h)}</h3><p>${esc(p)}</p><ul>${q.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></article>`).join(''));
 
 const steps=[
@@ -42,7 +45,7 @@ const steps=[
 ["Sundays","Rest day","The group is closed."]];
 fill('steps',steps.map(([t,h,p])=>`<li><div class="t">${esc(t)}</div><h3>${esc(h)}</h3><p>${esc(p)}</p></li>`).join(''));
 
-const week=[["Monday","Myth or fact"],["Tuesday","Breastfeeding"],["Wednesday","Working mums"],["Thursday","Newborn care"],["Friday","Mum's food"]];
+const week=[["Monday","Myth or fact"],["Tuesday","Planning and pregnancy"],["Wednesday","Breastfeeding and babies"],["Thursday","Your health"],["Friday","Work, money and home"]];
 fill('week',week.map(([d,t])=>`<div><b>${esc(d)}</b><span>${esc(t)}</span></div>`).join(''));
 
 const signs=[
@@ -56,10 +59,11 @@ const signs=[
 fill('signs',signs.map(([h,p],i)=>`<li><b>${i+1}</b><div><strong>${esc(h)}</strong><span>${esc(p)}</span></div></li>`).join(''));
 
 const faq=[
+["I'm not pregnant and don't have children yet. Is this for me?","Yes. The Milk Village is for women at every stage: planning a family, trying to conceive, pregnant, or raising children. Come early, learn early."],
 ["Is the Milk Village free?","Yes. The WhatsApp community, the morning tips, the evening answers and the Friday meeting are all free. Some extras, like the antenatal class, will be paid when they launch."],
 ["Can I get a diagnosis or treatment here?","No. We share general health education. We can't examine your baby or give personal medical advice online. If you're worried, see your doctor, nurse or midwife, or go to the hospital if you see a danger sign."],
 ["Why is the group closed most of the day?","So it stays calm and nothing gets missed. Questions go in between 1pm and 3pm on weekdays, and answers come at 8pm."],
-["I use formula. Am I welcome?","Yes. Every mum is welcome. We share how to breastfeed well, and also how to prepare formula safely, without judgement."],
+["I use formula. Am I welcome?","Yes. Every woman is welcome. We share how to breastfeed well, and also how to prepare formula safely, without judgement."],
 ["Can dads or grandmothers join?","Yes. Anyone helping a mother and baby is welcome."],
 ["Do you take adverts or sponsors?","We don't promote formula, feeding bottles or teats, in line with the international code on marketing breast-milk substitutes. Any paid partnership is clearly labelled."]];
 fill('faq',faq.map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join(''));
@@ -96,7 +100,7 @@ const f=$('reg');
 if(f){
 const done=$('done');
 const slug=v=>v.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,30);
-const msg=u=>"Hi sis! I just registered for the first Milk Village Meeting, a free live session with a doctor on a baby's first two weeks. Come with me! Register here: "+u;
+const msg=u=>"Hi sis! I just registered for Nobody told me, the first Milk Village Meeting: a free live session with doctors on what every woman should know before, during and after having a baby. Come with me! Register here: "+u;
 let inviteUrl=new URL(MEET,location.href).href;
 f.addEventListener('submit',e=>{e.preventDefault();if(!f.checkValidity()){f.reportValidity();return}
 const name=f.elements.name.value.trim(),n=slug(name);

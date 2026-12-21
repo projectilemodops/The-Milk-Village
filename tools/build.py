@@ -64,7 +64,7 @@ def foot():
     return f'''<section class="join" id="join" aria-labelledby="join-h">
 <div class="wrap">
 <h2 id="join-h">Join the Village</h2>
-<p>Free tips every morning, answers every evening, and a place full of mums who get it.</p>
+<p>Free tips every morning, answers every evening, and a place full of women who get it.</p>
 <a class="btn c wa" href="#join">Join on WhatsApp</a>
 <p class="alt">Or follow us on Instagram: @themilkvillage.ng</p>
 </div>
@@ -77,7 +77,7 @@ def foot():
 <p class="note">Everything on this site is general health education. It is not a diagnosis and doesn't replace your own doctor, nurse or midwife. © 2027 The Milk Village</p>
 </div>
 </footer>
-<script src="site.js?v=5"></script>
+<script src="site.js?v=6"></script>
 </body>
 </html>
 '''
@@ -96,12 +96,12 @@ def phead(h1, lede, pill=None, cta=None):
 
 body = {}
 
-body["index.html"] = ('The Milk Village', 'Home page of The Milk Village, a free WhatsApp breastfeeding and newborn care community for Nigerian mums led by a medical doctor. Visitors see a photo collage of mothers and babies, key breastfeeding figures, links to learn, see how the village works and register for the first live meeting, and a preview of the planned Omugwo support, the Village Market, the professionals panel and Ask the village. Cream, deep teal and coral multi-page website.', '''<section class="hero">
+body["index.html"] = ('The Milk Village', 'Home page of The Milk Village, a free WhatsApp community and support group for Nigerian women at every stage of motherhood, from planning a family to raising children, led by a medical doctor. Visitors see a photo collage of mothers and babies, key breastfeeding figures, links to learn, see how the village works and register for the first live meeting, and a preview of the planned Omugwo support, the Village Market, the professionals panel and Ask the village. Cream, deep teal and coral multi-page website.', '''<section class="hero">
 <div class="wrap">
 <div>
-<span class="pill">Free WhatsApp community for Nigerian mums</span>
-<h1>Feeding your baby shouldn't feel like guesswork.</h1>
-<p class="lede">The Milk Village is a community for pregnant women and new mums in Nigeria. Get clear answers on breastfeeding and newborn care from a medical doctor, and support from mums who understand.</p>
+<span class="pill">Free WhatsApp community for Nigerian women</span>
+<h1>A village for women, through every stage of motherhood.</h1>
+<p class="lede">Planning a family, pregnant, or raising little ones: the Milk Village walks with you. Clear answers from doctors, live meetings where you can ask anything, and support from women who understand.</p>
 <div class="cta"><a class="btn c wa" href="#join">Join the Village (free)</a><a class="btn o" href="meeting.html">Register for the first meeting</a></div>
 </div>
 <figure class="art">
@@ -119,13 +119,13 @@ body["index.html"] = ('The Milk Village', 'Home page of The Milk Village, a free
 
 <section class="gap" aria-labelledby="gap-h">
 <div class="wrap">
-<h2 id="gap-h">Most mums know breastfeeding is good. Real life gets in the way.</h2>
+<h2 id="gap-h">Most women know what is good for them and their babies. Real life gets in the way.</h2>
 <div class="stats">
 <div class="stat"><b>9 in 10</b><i></i><p>Nigerian mothers breastfeed their babies</p></div>
 <div class="stat"><b>36%</b><i></i><p>of babies are put to the breast within an hour of birth</p></div>
 <div class="stat"><b>29%</b><i></i><p>get breast milk alone for the first six months</p></div>
 </div>
-<p style="max-width:40em">Pain, worry about supply, going back to work, family pressure and advice that sounds right but isn't. That's what we talk about here.</p>
+<p style="max-width:40em">Breastfeeding is one example. The same gap shows up before pregnancy, during it and long after the baby comes: family pressure, work, money, no help at home, and advice that sounds right but isn't. That's what we talk about here.</p>
 <p style="margin-top:18px"><small>Source: Nigeria Demographic and Health Survey 2023-24, reported by UNICEF Nigeria, August 2025.</small></p>
 </div>
 </section>
@@ -134,9 +134,9 @@ body["index.html"] = ('The Milk Village', 'Home page of The Milk Village, a free
 <div class="wrap">
 <h2 id="doors-h">Start here</h2>
 <div class="doors">
-<a class="door" href="learn.html"><span aria-hidden="true">📚</span><h3>Learn</h3><p>Breastfeeding, newborn care, food for mum, myths and going back to work.</p><em>What we cover</em></a>
+<a class="door" href="learn.html"><span aria-hidden="true">📚</span><h3>Learn</h3><p>Planning a family, pregnancy, breastfeeding, babies, your own health, and work and money.</p><em>What we cover</em></a>
 <a class="door" href="village.html"><span aria-hidden="true">🏡</span><h3>The Village</h3><p>How the WhatsApp group runs, from the 9am Morning Gist to the Friday meeting.</p><em>How it works</em></a>
-<a class="door" href="meeting.html"><span aria-hidden="true">📅</span><h3>First meeting</h3><p>A free live session on your baby's first two weeks. Bring a sister along.</p><em>Register now</em></a>
+<a class="door" href="meeting.html"><span aria-hidden="true">📅</span><h3>First meeting</h3><p>"Nobody told me": a free live session with doctors for women at every stage. Bring a sister along.</p><em>Register now</em></a>
 </div>
 </div>
 </section>
@@ -145,11 +145,11 @@ body["index.html"] = ('The Milk Village', 'Home page of The Milk Village, a free
 <div class="wrap">
 <span class="soon">In the works</span>
 <h2 id="soon-h">What's next in the village</h2>
-<p class="lede">The village is growing past feeding advice. Here's what we're planning for mums in 2027. Join a waitlist to help shape it.</p>
+<p class="lede">The village is growing. Here's what we're planning for women in 2027. Join a waitlist to help shape it.</p>
 <div class="cards4">
 <a class="door" href="omugwo.html"><span aria-hidden="true">🤝</span><h3>Omugwo</h3><p>Free pairing with a Village Sister who checks in on you, or book a trained Village Sister to cook, clean and help at home.</p><em>See the plan, or work with us</em></a>
 <a class="door" href="market.html"><span aria-hidden="true">🛍️</span><h3>Village Market</h3><p>Checked businesses for cleaning, cooked meals, laundry, nannies and more, with discounts for village members.</p><em>Join the waitlist</em></a>
-<div class="door"><span aria-hidden="true">🩺</span><h3>Our professionals</h3><p>Doctors, a neonatologist, midwives, nutritionists and physiotherapists taking turns at the Friday Milk Village Meeting.</p><em>Panel announced soon</em></div>
+<div class="door"><span aria-hidden="true">🩺</span><h3>Our professionals</h3><p>Obstetricians, a neonatologist, midwives, nutritionists and physiotherapists taking turns at the Friday Milk Village Meeting.</p><em>Panel announced soon</em></div>
 <div class="door"><span aria-hidden="true">💬</span><h3>Ask the village</h3><p>The best answers from Village Square, saved on this site so you can search them any time.</p><em>Opening after launch</em></div>
 </div>
 </div>
@@ -163,7 +163,7 @@ body["index.html"] = ('The Milk Village', 'Home page of The Milk Village, a free
 </section>
 ''')
 
-body["learn.html"] = ('Learn: The Milk Village', 'Learn page of The Milk Village, a breastfeeding and newborn care community for Nigerian mums. It lists the five topics the community covers, with sample questions for each, and answers common questions about joining. Cards and an accordion of questions on a cream, teal and coral page.', phead("What you'll learn in the village", "Clear, evidence-based answers, explained for real Nigerian homes. These are the five things we talk about most.") + '''
+body["learn.html"] = ('Learn: The Milk Village', 'Learn page of The Milk Village, a breastfeeding and newborn care community for Nigerian mums. It lists the five topics the community covers, with sample questions for each, and answers common questions about joining. Cards and an accordion of questions on a cream, teal and coral page.', phead("What you'll learn in the village", "Clear, evidence-based answers for every stage, explained for real Nigerian homes. Here is what we talk about.") + '''
 <section>
 <div class="wrap">
 <div class="topics" id="topics"></div>
@@ -178,7 +178,7 @@ body["learn.html"] = ('Learn: The Milk Village', 'Learn page of The Milk Village
 </section>
 ''')
 
-body["village.html"] = ('The Village: The Milk Village', 'The Village page explains how The Milk Village WhatsApp community runs: a daily timetable from the 9am Village Morning Gist to the 8pm Village Square, the Friday Milk Village Meeting, Saturday Village Stories, the weekday themes and the house rules. Timeline and cards on a cream, teal and coral page.', phead("How the village works", "The Milk Village lives on WhatsApp. It opens at set times, so it stays calm and every question gets answered.") + '''
+body["village.html"] = ('The Village: The Milk Village', 'The Village page explains how The Milk Village WhatsApp community runs: a daily timetable from the 9am Village Morning Gist to the 8pm Village Square, the Friday Milk Village Meeting, Saturday Village Stories, the weekday themes and the house rules. Timeline and cards on a cream, teal and coral page.', phead("How the village works", "The Milk Village lives on WhatsApp, for women at every stage. It opens at set times, so it stays calm and every question gets answered.") + '''
 <section aria-labelledby="day-h">
 <div class="wrap">
 <h2 id="day-h" style="margin-bottom:32px">A week in the village</h2>
@@ -198,7 +198,7 @@ body["village.html"] = ('The Village: The Milk Village', 'The Village page expla
 <div class="wrap">
 <h2 id="rules-h">House rules</h2>
 <ul class="rules">
-<li>Be kind. Every mum here is doing her best, whatever way she feeds her baby.</li>
+<li>Be kind. Every woman here is doing her best, whatever stage she is at and whatever choices she makes.</li>
 <li>Keep questions to the open hours, so nothing gets missed.</li>
 <li>No adverts or selling, including formula, bottles and herbal mixtures.</li>
 <li>Keep what mums share in the group private. Don't screenshot or forward it.</li>
@@ -209,20 +209,22 @@ body["village.html"] = ('The Village: The Milk Village', 'The Village page expla
 </section>
 ''')
 
-body["meeting.html"] = ('First meeting: The Milk Village', 'Registration page for the first Milk Village Meeting, a free live session with a medical doctor on a baby\'s first two weeks. Visitors fill a short form, then join the WhatsApp community and send a Bring a Sister invite link to a friend. Cream, teal and coral page with a form.', phead("The first Milk Village Meeting", "Your baby's first two weeks: what's normal and what isn't. Bring your questions and get answers live from Dr Fikayo.", "Free live session") + '''
+body["meeting.html"] = ('First meeting: The Milk Village', 'Registration page for the first Milk Village Meeting, a free live session with a medical doctor on a baby\'s first two weeks. Visitors fill a short form, then join the WhatsApp community and send a Bring a Sister invite link to a friend. Cream, teal and coral page with a form.', phead("Nobody told me", "What every woman should know before, during and after having a baby. The first Milk Village Meeting: free, online, with doctors who answer your questions live.", "Free live session") + '''
 <section class="meet" id="register">
 <div class="wrap">
 <div>
 <span class="when">Friday, 8pm · date shared with everyone who registers</span>
 <p>We'll cover:</p>
 <ul>
-<li>Feeding in the first days, and knowing your baby is getting enough</li>
-<li>Jaundice, cord care and sleep</li>
-<li>The signs that mean hospital today</li>
+<li><b>Before:</b> getting your body ready for pregnancy, and when to see a doctor if it isn't happening</li>
+<li><b>During:</b> a healthy pregnancy, and the warning signs that mean hospital today</li>
+<li><b>After:</b> the first weeks with a newborn, what's normal and what isn't</li>
+<li><b>You:</b> recovery, your mental health, and why support is not a luxury</li>
 </ul>
+<p style="margin-top:12px">Planning, pregnant or already a mum: there's a seat for you.</p>
 <div class="sis">
 <h3>Bring a sister to the village</h3>
-<p>Know someone who's pregnant or just had a baby? Register yourself, then send her your own invite link. It opens straight to this form.</p>
+<p>Know a woman who should hear this? Register yourself, then send her your own invite link. It opens straight to this form.</p>
 </div>
 </div>
 <div>
@@ -233,8 +235,8 @@ body["meeting.html"] = ('First meeting: The Milk Village', 'Registration page fo
 <label for="f-name">First name<input id="f-name" name="name" autocomplete="given-name" required></label>
 <label for="f-wa">WhatsApp number<input id="f-wa" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="080..." required></label>
 <label for="f-email">Email <small>(optional, for your confirmation email)</small><input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com"></label>
-<label for="f-stage">Where are you now?<select id="f-stage" name="stage" required><option value="">Choose one</option><option>Pregnant</option><option>Baby 0 to 6 months</option><option>Baby 6 to 12 months</option><option>Helping a mum (partner, family, friend)</option></select></label>
-<label for="f-want">What do you most want help with?<select id="f-want" name="want" required><option value="">Choose one</option><option>Breastfeeding</option><option>Newborn care</option><option>Food for mum</option><option>Going back to work</option><option>Something else</option></select></label>
+<label for="f-stage">Where are you now?<select id="f-stage" name="stage" required><option value="">Choose one</option><option>Planning a family or trying to conceive</option><option>Pregnant</option><option>Mum of a baby under 1</option><option>Mum of older children</option><option>Supporting a woman (partner, family, friend)</option></select></label>
+<label for="f-want">What do you most want help with?<select id="f-want" name="want" required><option value="">Choose one</option><option>Planning a pregnancy</option><option>Pregnancy</option><option>Breastfeeding</option><option>Baby and child health</option><option>My own health and wellbeing</option><option>Work, money and help at home</option><option>Something else</option></select></label>
 <label for="f-src">How did you hear about us?<select id="f-src" name="source"><option value="">Choose one</option><option>A friend or sister</option><option>Instagram</option><option>WhatsApp</option><option>Clinic or hospital</option><option>Church or mosque</option><option>Other</option></select></label>
 <label for="f-sis">Bringing a sister? <small>Her first name (optional)</small><input id="f-sis" name="sister"></label>
 <label class="tick" for="f-ok"><input id="f-ok" name="consent" value="yes" type="checkbox" required> I agree for The Milk Village to contact me on WhatsApp about the meeting and the community.</label>
@@ -279,7 +281,7 @@ body["about.html"] = ('About: The Milk Village', 'About page of The Milk Village
 <div>
 <span class="pill">About</span>
 <h1 id="about-h">Meet Dr Fikayo</h1>
-<p>I'm a medical doctor trained at the College of Medicine, University of Lagos. I started the Milk Village because I kept meeting mothers who wanted to breastfeed, tried hard, and still got stuck, often because of advice that was out of date or simply wrong.</p>
+<p>I'm a medical doctor trained at the College of Medicine, University of Lagos. I started the Milk Village because I kept meeting women who were doing their best, before pregnancy, during it and after, and still got stuck. Often it was advice that was out of date or simply wrong. Often it was doing it all alone.</p>
 <p>Here, I share what the evidence says, explained for real Nigerian homes. When I don't know something, I'll say so, check, and come back with a proper answer.</p>
 </div>
 </div>
@@ -290,7 +292,7 @@ body["about.html"] = ('About: The Milk Village', 'About page of The Milk Village
 <h2 id="vals-h">What we stand by</h2>
 <div class="vals">
 <div><h3>Evidence first</h3><p>We follow current guidance and say where it comes from. If the advice changes, we change with it.</p></div>
-<div><h3>No judgement</h3><p>Breastfeeding, formula or both, every mum is welcome and every question is a fair one.</p></div>
+<div><h3>No judgement</h3><p>Planning, pregnant or a mum of five; breastfeeding, formula or both: every woman is welcome and every question is a fair one.</p></div>
 <div><h3>No formula adverts</h3><p>We don't promote formula, bottles or teats. Any paid partnership is clearly labelled.</p></div>
 </div>
 </div>
