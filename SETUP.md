@@ -1,14 +1,14 @@
 # Setting up the live site
 
-The site is hosted on Vercel at the-milk-village.vercel.app and updates by itself whenever the main branch on GitHub changes. Page addresses have no .html: /learn, /village, /omugwo, /market, /meeting, /about, /danger. Old .html links redirect to the clean address.
+The site is hosted on Netlify, connected to this GitHub repository, and updates by itself whenever the main branch changes. The domain is themilkvillage.ng, bought from WhoGoHost, with www.themilkvillage.ng as the main address. Page addresses have no .html: /learn, /village, /omugwo, /antenatal, /market, /meeting, /about, /danger. Netlify serves each page at its clean address and shows 404.html for broken links.
 
-The Netlify steps in Part 2 and Part 3 are kept for reference only. For the domain on Vercel, open the project in Vercel, go to Settings > Domains, add milkvillage.ng and www.milkvillage.ng, and copy the DNS records Vercel shows into your domain provider's settings.
+The site used to be on Vercel. Vercel's free plan is for non-commercial use only, so it moved to Netlify. vercel.json is only used by Vercel and can be deleted once the Vercel project is gone.
 
 What's in this repository
 - The website: index.html and the other .html pages, style.css, site.js, the logos and photos
 - apps-script/Code.gs: the small script that sends form answers to your Google Sheet and emails each person a confirmation
 - tools/build.py: rebuilds every page from one file, so the header and footer stay the same everywhere
-- vercel.json: tells Vercel to serve pages without .html (milkvillage.ng/village, not /village.html)
+- vercel.json: only for the old Vercel project; Netlify doesn't need it
 - robots.txt, sitemap.xml: help Google find the site
 - 404.html: the page people see if a link is broken
 
@@ -32,7 +32,7 @@ There are four parts. Do Part 2 first, then Part 1, then Part 3. It takes about 
      const SHEET_URL='https://script.google.com/macros/s/AKfy.../exec';
    Click Commit changes. If the site is already on Netlify, it updates by itself.
 
-When someone fills a form, a new row appears in your sheet. If they gave an email address, they get a thank-you email at once, and the last column of the row says "sent", "no email given" or why it failed. Each form gets its own tab: meeting, omugwo, market-mums and market-business. The tabs appear the first time each form is used.
+When someone fills a form, a new row appears in your sheet. If they gave an email address, they get a thank-you email at once, and the last column of the row says "sent", "no email given" or why it failed. Each form gets its own tab: meeting, omugwo, market-mums, market-business, antenatal and antenatal-booking. The tabs appear the first time each form is used.
 Once SHEET_URL is filled in, the "Draft site: answers are not saved yet" lines disappear by themselves.
 
 
@@ -51,28 +51,29 @@ Once SHEET_URL is filled in, the "Draft site: answers are not saved yet" lines d
 2. Click Add new project > Import an existing project > GitHub, and pick projectilemodops/The-Milk-Village.
 3. Leave the build command empty and set the publish directory to "/" (the top of the repository). Click Deploy.
 4. Netlify gives the site an address like random-name-123.netlify.app. Open it and check every page.
-5. Rename it: Project configuration > Change project name > milkvillage (if it's free).
+5. Rename it: Project configuration > Change project name > themilkvillage (if it's free).
 
 From now on, every change saved to the main branch on GitHub goes live by itself within a minute.
 
-## PART 3. CONNECT milkvillage.ng (10 minutes, then up to 24 hours to take effect)
+## PART 3. CONNECT themilkvillage.ng FROM WHOGOHOST (10 minutes, then up to 24 hours to take effect)
 
-1. In Netlify, open the site, go to Domain management > Add a domain, and type milkvillage.ng.
+1. In Netlify, open the site, go to Domain management > Add a domain, and type www.themilkvillage.ng. Say yes when Netlify offers to add themilkvillage.ng too.
    When Netlify offers Netlify DNS, choose the option to keep your current DNS provider (external DNS).
-2. Log in to the company where you bought milkvillage.ng and open its DNS settings. Add these two records:
+2. In the WhoGoHost client area, open Domains > My Domains > themilkvillage.ng > Nameservers and check they are nsa.whogohost.com and nsb.whogohost.com.
+3. Open Domains > Manage DNS. Click Add zone (or Edit if the zone is there). Delete any other A record on the main domain and any other record on www, then add:
 
-     Type    Host / Name    Value
-     A       @              75.2.60.5
-     CNAME   www            your-site-name.netlify.app   (use your real Netlify address)
+     Type    Name                   Record                         TTL
+     A       themilkvillage.ng      75.2.60.5                      14400
+     CNAME   www                    themilkvillage.netlify.app     14400   (use your real Netlify address)
 
-   Delete any other A record on @ and any other record on www.
-3. Back in Netlify, set www.milkvillage.ng as the primary domain. Netlify recommends www when DNS stays with another provider.
-4. Wait. When Netlify shows the domain as verified, go to Domain management > HTTPS and click Verify DNS configuration. Netlify then adds the padlock (free certificate) for you.
+4. Back in Netlify, set www.themilkvillage.ng as the primary domain. Netlify recommends www when DNS stays with another provider.
+5. Wait. When Netlify shows the domain as verified, go to Domain management > HTTPS and click Verify DNS configuration. Netlify then adds the padlock (free certificate) for you.
 
 
 ## PART 4. BEFORE YOU SHARE THE LINK
 
-[ ] Fill in a test answer on all four forms and check the rows reach your sheet
+[ ] Fill in a test answer on all five forms (meeting, Omugwo, both Market forms, antenatal) and check the rows reach your sheet
+[ ] Paste the updated apps-script/Code.gs into the Apps Script editor and deploy a new version, so antenatal answers get their own tab and email
 [ ] Tap every "Join the Village" button and check it opens the WhatsApp community
 [ ] Add the first meeting date to meeting.html once it's fixed
 [ ] Add Dr Fikayo's photo on about.html (it still says "Photo of Dr Fikayo goes here")

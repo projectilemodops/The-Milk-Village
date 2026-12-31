@@ -1,7 +1,7 @@
 /**
  * The Milk Village: website forms to Google Sheet, with confirmation emails.
  *
- * Each form gets its own tab: meeting, omugwo, market-mums, market-business.
+ * Each form gets its own tab: meeting, omugwo, market-mums, market-business, antenatal, antenatal-booking.
  * If the person gave an email address, they get a thank-you email straight away.
  *
  * Paste this into Extensions > Apps Script in your Google Sheet, then deploy it as a web app.
@@ -9,7 +9,7 @@
  */
 
 // ---- settings: change these to suit ----
-const SITE = 'https://milkvillage.ng';
+const SITE = 'https://www.themilkvillage.ng';
 const WHATSAPP = 'https://chat.whatsapp.com/H68yjnPQzK174qCr5yNC2F';
 const INSTAGRAM = 'https://instagram.com/themilkvillage.ng';
 const REPLY_TO = 'milkvillage.ng@gmail.com';   // where replies to the emails go
@@ -23,7 +23,9 @@ const COLUMNS = {
   'meeting':         ['name','whatsapp','email','stage','want','source','sister','consent'],
   'omugwo':          ['name','whatsapp','email','area','work','svc','availability','experience','consent'],
   'market-mums':     ['name','whatsapp','email','area','need','consent'],
-  'market-business': ['business','name','whatsapp','email','category','area','consent']
+  'market-business': ['business','name','whatsapp','email','category','area','consent'],
+  'antenatal':       ['name','whatsapp','email','area','stage','service','time','price','consent'],
+  'antenatal-booking': ['name','whatsapp','service','stage','preferred_time']
 };
 
 function doPost(e) {
@@ -145,9 +147,19 @@ function buildEmail(form, d) {
       ['p', 'Questions? Reply to this email.'],
       ['p', 'Best wishes,\nThe Milk Village team']
     ];
+  } else if (form === 'antenatal') {
+    subject = "You're on the antenatal sessions waitlist";
+    blocks = [
+      ['p', 'Hi ' + name + ','],
+      ['p', 'Thank you for joining the waitlist for Milk Village antenatal sessions.' + (d.service ? ' You told us you are interested in: ' + d.service + '.' : '')],
+      ['p', 'We will message you on WhatsApp when the first sessions open, with the times and prices. Your answers help us choose both.'],
+      ['p', 'Until then, please keep going to your hospital antenatal visits. Our sessions will add to that care, never replace it. If you have bleeding, a severe headache, blurred vision, swelling of your face or hands, fluid leaking, or your baby is moving less, go to the hospital straight away.'],
+      join,
+      ['p', 'Warmly,\nDr Fikayo and the Milk Village team']
+    ];
   }
 
-  blocks.push(['small', "You're getting this email because you filled in a form on milkvillage.ng. The Milk Village is a community for women at every stage of motherhood and shares general health education. It is not a diagnosis and doesn't replace your own doctor, nurse or midwife."]);
+  blocks.push(['small', "You're getting this email because you filled in a form on themilkvillage.ng. The Milk Village is a community for women at every stage of motherhood and shares general health education. It is not a diagnosis and doesn't replace your own doctor, nurse or midwife."]);
   return { subject: subject, text: toText(blocks), html: toHtml(subject, blocks) };
 }
 

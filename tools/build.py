@@ -1,6 +1,9 @@
 PAGES = [("index.html", "Home"), ("learn.html", "Learn"), ("village.html", "The Village"),
-         ("omugwo.html", "Omugwo"), ("market.html", "Village Market"),
+         ("omugwo.html", "Omugwo"), ("antenatal.html", "Antenatal"), ("market.html", "Village Market"),
          ("meeting.html", "First meeting"), ("about.html", "About"), ("danger.html", "Danger signs")]
+# top menu order (danger signs stay in the footer, the coral strips and the assistant)
+NAV = ["index.html", "learn.html", "village.html", "omugwo.html", "market.html", "meeting.html", "antenatal.html", "about.html"]
+DOMAIN = "https://www.themilkvillage.ng"
 
 import sys
 LIVE = "--live" in sys.argv
@@ -12,13 +15,14 @@ SHORT = {
  "market.html": "The Village Market: checked businesses for cleaning, cooked meals, laundry, nannies and mum's health, with member discounts. Join the waitlist.",
  "meeting.html": "Register for the first Milk Village Meeting, a free live session with doctors on your baby's first two weeks.",
  "about.html": "Meet Dr Fikayo, the medical doctor behind the Milk Village, and what the community stands by.",
+ "antenatal.html": "Online antenatal sessions with Milk Village doctors: weekly group sessions and one-to-one consultations, booked in the Milk Village app. Join the waitlist.",
  "danger.html": "Danger signs in young babies: the signs that mean going to the hospital or clinic today, and what to do on the way.",
  "404.html": "Page not found.",
 }
 CUR = {"p": "index.html"}
 def head(title, desc):
     short = SHORT.get(CUR["p"], "")
-    url = "https://milkvillage.ng/" + ("" if CUR["p"] == "index.html" else CUR["p"][:-5])
+    url = DOMAIN + "/" + ("" if CUR["p"] == "index.html" else CUR["p"][:-5])
     search = "" if LIVE else f'<meta name="claude:search" content="{desc}">\n'
     return f'''<!DOCTYPE html>
 <html lang="en">
@@ -32,21 +36,21 @@ def head(title, desc):
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{short}">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="https://milkvillage.ng/p3.jpg">
+<meta property="og:image" content="{DOMAIN}/p3.jpg">
 <meta name="theme-color" content="#0F5C5A">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
 '''
 
 def header(cur):
+    labels = dict(PAGES)
     links = []
-    for href, label in PAGES[1:]:
-        cls = ' class="dlink"' if href == "danger.html" else ""
+    for href in NAV:
         ac = ' aria-current="page"' if href == cur else ""
-        links.append(f'<a{cls} href="{href}"{ac}>{label}</a>')
+        links.append(f'<a href="{href}"{ac}>{labels[href]}</a>')
     return f'''<header>
 <div class="wrap">
 <a class="logo" href="index.html" aria-label="The Milk Village home"><img src="logo.svg" alt="The Milk Village NG"></a>
@@ -77,7 +81,7 @@ def foot():
 <p class="note">Everything on this site is general health education. It is not a diagnosis and doesn't replace your own doctor, nurse or midwife. © 2027 The Milk Village</p>
 </div>
 </footer>
-<script src="site.js?v=6"></script>
+<script src="site.js?v=8"></script>
 </body>
 </html>
 '''
@@ -96,7 +100,7 @@ def phead(h1, lede, pill=None, cta=None):
 
 body = {}
 
-body["index.html"] = ('The Milk Village', 'Home page of The Milk Village, a free WhatsApp community and support group for Nigerian women at every stage of motherhood, from planning a family to raising children, led by a medical doctor. Visitors see a photo collage of mothers and babies, key breastfeeding figures, links to learn, see how the village works and register for the first live meeting, and a preview of the planned Omugwo support, the Village Market, the professionals panel and Ask the village. Cream, deep teal and coral multi-page website.', '''<section class="hero">
+body["index.html"] = ('The Milk Village', 'Home page of The Milk Village, a free WhatsApp community and support group for Nigerian women at every stage of motherhood, from planning a family to raising children, led by a medical doctor. Visitors see a photo collage of mothers and babies, key breastfeeding figures, links to learn, see how the village works and register for the first live meeting, and a preview of the planned paid online antenatal sessions and Milk Village app, Omugwo support, the Village Market, the professionals panel and Ask the village. Cream, deep teal and coral multi-page website.', '''<section class="hero">
 <div class="wrap">
 <div>
 <span class="pill">Free WhatsApp community for Nigerian women</span>
@@ -146,6 +150,7 @@ body["index.html"] = ('The Milk Village', 'Home page of The Milk Village, a free
 <span class="soon">In the works</span>
 <h2 id="soon-h">What's next in the village</h2>
 <p class="lede">The village is growing. Here's what we're planning for women in 2027. Join a waitlist to help shape it.</p>
+<a class="way hot feat" href="antenatal.html"><b>New</b><h3>Antenatal sessions and the Milk Village app</h3><p>Weekly online antenatal sessions with our doctors, and one-to-one consultations you book yourself. You book, pay, meet us and keep your pregnancy record in one app.</p><em>See the plan and join the waitlist</em></a>
 <div class="cards4">
 <a class="door" href="omugwo.html"><span aria-hidden="true">🤝</span><h3>Omugwo</h3><p>Free pairing with a Village Sister who checks in on you, or book a trained Village Sister to cook, clean and help at home.</p><em>See the plan, or work with us</em></a>
 <a class="door" href="market.html"><span aria-hidden="true">🛍️</span><h3>Village Market</h3><p>Checked businesses for cleaning, cooked meals, laundry, nannies and more, with discounts for village members.</p><em>Join the waitlist</em></a>
@@ -510,6 +515,108 @@ body["market.html"] = ('Village Market: The Milk Village', 'Village Market page 
 <p class="draft">Draft site: answers are not saved yet.</p>
 </form>
 <div class="done thanks" role="status"><h3>You're on the business waitlist.</h3><p>We'll be in touch before the Market opens.</p></div>
+</div>
+</div>
+</section>
+''')
+
+body["antenatal.html"] = ('Antenatal sessions: The Milk Village', 'Antenatal page of The Milk Village, a paid service still in concept with an open waitlist: weekly online antenatal group sessions for pregnant women and one-to-one consultations with a doctor or midwife, booked and held in a planned Milk Village web app where women keep a pregnancy record with blood pressure, weight, symptoms, baby movements and clinic results. Explains that sessions add to hospital antenatal care and do not replace it. Cream, teal and coral page.', '''<section class="phead">
+<div class="wrap">
+<span class="pill big">In the works</span>
+<h1>Antenatal sessions with the Milk Village</h1>
+<p class="lede">Clinic visits are short and the queue is long, and questions come up between visits. Our online antenatal sessions give you time with a doctor every week, from home, in a group or one-to-one.</p>
+<div class="cta" style="margin-top:26px"><a class="btn c" href="#waitlist">Join the waitlist</a><a class="btn o" href="#app">See the Milk Village app</a></div>
+</div>
+</section>
+
+<section aria-labelledby="ways-h">
+<div class="wrap">
+<p class="concept">Antenatal sessions and the app are a concept we're shaping with mums. The details below are our plan, and they may change as we hear from women on the waitlist.</p>
+<h2 id="ways-h">Two ways to see us</h2>
+<div class="ways">
+<a class="way" href="#group"><b>Paid, weekly</b><h3>Antenatal group session</h3><p>A set time each week for pregnant women. A doctor talks through that week's topic, then answers your questions. Small groups, so everyone gets a turn.</p><em>How group sessions work</em></a>
+<a class="way hot" href="#one"><b>Paid, when you book</b><h3>One-to-one consultation</h3><p>A private video consultation with a Milk Village doctor or midwife about your own pregnancy. Bring your partner if you like.</p><em>How booking works</em></a>
+</div>
+</div>
+</section>
+
+<section class="alt-bg" id="group" aria-labelledby="grp-h">
+<div class="wrap">
+<span class="soon">Weekly</span>
+<h2 id="grp-h">Antenatal group sessions</h2>
+<ol class="steps" style="margin-top:40px">
+<li><div class="t">Step 1</div><h3>Sign up</h3><p>Create your account in the Milk Village app and add your due date.</p></li>
+<li><div class="t">Step 2</div><h3>Join a group</h3><p>We place you with women at a similar stage of pregnancy.</p></li>
+<li><div class="t">Step 3</div><h3>Meet every week</h3><p>A short talk from a doctor on that week's topic, then open questions.</p></li>
+<li><div class="t">Step 4</div><h3>Keep your notes</h3><p>Each session's key points are saved in your app to read again.</p></li>
+</ol>
+<p class="lede" style="margin-top:28px">You'll pay monthly, or once for your whole pregnancy. Prices will be shared when sessions open, in the WhatsApp village.</p>
+</div>
+</section>
+
+<section id="one" aria-labelledby="one-h">
+<div class="wrap two">
+<div>
+<span class="soon">When you book</span>
+<h2 id="one-h">One-to-one consultations</h2>
+<p class="lede">Pick a time that suits you in the app, pay, and join the video call from the app at your time. Your doctor reads your pregnancy record before you meet, so you don't start from the beginning.</p>
+<p class="lede">Good for a specific worry, a second opinion on what you were told at clinic, or a plan for birth and breastfeeding.</p>
+</div>
+<div>
+<h2>What an online session can't do</h2>
+<ul class="rules one no">
+<li>examine you or your baby</li>
+<li>do scans, blood tests or urine tests</li>
+<li>replace your hospital antenatal visits</li>
+<li>handle an emergency</li>
+</ul>
+<p class="lede">Keep going to your clinic. Our sessions sit alongside your hospital care, and we'll always tell you when you need to be seen in person.</p>
+</div>
+</div>
+</section>
+
+<section class="alt-bg" id="app" aria-labelledby="app-h">
+<div class="wrap">
+<span class="soon">Coming with the sessions</span>
+<h2 id="app-h">The Milk Village app</h2>
+<p class="lede">One place for your pregnancy. You book, pay and meet us in the app, and your antenatal record stays with you between sessions.</p>
+<div class="svc" id="app-feat"></div>
+</div>
+</section>
+
+<section class="strip" aria-labelledby="strip-h">
+<div class="wrap">
+<h2 id="strip-h">Bleeding, a bad headache, or your baby moving less?</h2>
+<a class="btn" href="danger.html">See the danger signs</a>
+</div>
+</section>
+
+<section id="waitlist" aria-labelledby="wl-h">
+<div class="wrap two">
+<div>
+<span class="soon">Waitlist open</span>
+<h2 id="wl-h">Join the antenatal waitlist</h2>
+<p class="lede">Tell us a little about you, and we'll message you when the first sessions open. Your answers also help us set the times and prices.</p>
+<p class="lede">Please don't send medical details here. We'll ask for those in the app, once your account is set up and you've agreed to how we keep them.</p>
+<p class="lede"><b>Not pregnant yet, or already a mum?</b> The WhatsApp village is free and open to you now.</p>
+<p><a class="btn o wa" href="#join">Join the Village</a></p>
+</div>
+<div>
+<form class="interest" id="an-form" data-form="antenatal" novalidate>
+<input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+<label>Full name<input name="name" autocomplete="name" required></label>
+<label>WhatsApp number<input name="whatsapp" type="tel" inputmode="tel" placeholder="080..." required></label>
+<label>Email <small>(optional, for your confirmation email)</small><input name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com"></label>
+<label>Area or city<input name="area" placeholder="e.g. Yaba, Lagos" required></label>
+<label>Where are you now?<select name="stage" required><option value="">Choose one</option><option>Pregnant, first 3 months</option><option>Pregnant, 4 to 6 months</option><option>Pregnant, 7 to 9 months</option><option>Planning to get pregnant</option><option>Asking for someone else</option></select></label>
+<label>Which would you use?<select name="service" required><option value="">Choose one</option><option>Weekly group sessions</option><option>One-to-one consultations</option><option>Both</option></select></label>
+<label>Best time for a weekly session<select name="time" required><option value="">Choose one</option><option>Weekday evening</option><option>Weekday lunchtime</option><option>Saturday morning</option><option>Sunday afternoon</option></select></label>
+<label>What would you pay a month for weekly group sessions?<select name="price" required><option value="">Choose one</option><option>Under ₦5,000</option><option>₦5,000 to ₦10,000</option><option>₦10,000 to ₦20,000</option><option>More than ₦20,000</option><option>Not sure yet</option></select></label>
+<label class="tick"><input type="checkbox" name="consent" value="yes" required> I agree for The Milk Village to contact me on WhatsApp about antenatal sessions.</label>
+<button class="btn c" type="submit">Join the waitlist</button>
+<p class="draft">Draft site: answers are not saved yet.</p>
+</form>
+<div class="done thanks" role="status"><h3>You're on the antenatal waitlist.</h3><p>Thank you. We'll message you on WhatsApp when the first sessions open.</p></div>
 </div>
 </div>
 </section>

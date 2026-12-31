@@ -305,3 +305,39 @@ fieldset.pick[hidden]{display:none}
 .routes b{font:700 20px/1.2 "Fraunces",serif}
 .routes p{font-size:15px;color:var(--soft);margin-top:6px}
 @media(max-width:480px){.routes{grid-template-columns:1fr}}
+
+.way.feat{margin-top:32px}
+.way.feat h3{max-width:22em}
+.way.feat p{max-width:46em}
+/* Dr Fikayo's assistant */
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.doc-help{position:fixed;right:18px;bottom:18px;z-index:20;font-family:"DM Sans",system-ui,sans-serif}
+.doc-fab{display:flex;align-items:center;gap:10px;padding:6px 18px 6px 6px;border-radius:999px;border:0;background:var(--band);color:#FFF6EA;font:700 15px "DM Sans",sans-serif;cursor:pointer;box-shadow:0 8px 24px rgba(15,92,90,.35)}
+.doc-fab svg{width:52px;height:52px;border-radius:50%;border:3px solid var(--coral);flex:none}
+.doc-help.on .doc-fab{display:none}
+.doc-panel{width:min(380px,calc(100vw - 24px));height:min(600px,calc(100dvh - 100px));display:flex;flex-direction:column;background:var(--bg);border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.25)}
+.doc-panel[hidden]{display:none}
+.doc-top{display:flex;align-items:center;gap:12px;padding:14px 14px 14px 16px;background:var(--band);color:#FFF6EA}
+.doc-top svg{width:48px;height:48px;border-radius:50%;border:3px solid var(--coral);flex:none}
+.doc-top h2{font-size:20px;color:#FFF6EA}
+.doc-top p{font-size:13px;color:#C9DCDA;line-height:1.35;margin-top:2px}
+.doc-x{margin-left:auto;align-self:start;width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#FFF6EA;font-size:24px;line-height:1;cursor:pointer;flex:none}
+.doc-log{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
+.doc-msg{max-width:88%;padding:10px 14px;border-radius:18px;font-size:15px;line-height:1.5;white-space:pre-wrap}
+.doc-msg.bot{background:var(--card);border:1px solid var(--line);align-self:flex-start;border-bottom-left-radius:6px}
+.doc-msg.me{background:var(--coral);color:var(--on-coral);align-self:flex-end;border-bottom-right-radius:6px}
+.doc-msg.typing{color:var(--soft);font-style:italic}
+.doc-msg.urgent{background:#FFE3DB;color:#7A1F0E;border-color:#FF6B4A;white-space:normal}
+.doc-msg.urgent a,.doc-msg a{color:var(--hl);font-weight:700}
+.doc-msg.urgent a{color:#7A1F0E}
+.doc-msg.book{display:flex;flex-direction:column;gap:2px;border-left:4px solid var(--coral);white-space:normal}
+.doc-chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 10px}
+.doc-chips button,.doc-chips a{font:500 13px "DM Sans",sans-serif;padding:6px 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;text-decoration:none}
+.doc-chips a{color:var(--hl);border-color:var(--hl)}
+.doc-form{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--line);align-items:flex-end}
+.doc-form textarea{flex:1;resize:none;max-height:110px;padding:11px 14px;border-radius:18px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:15px "DM Sans",sans-serif}
+.doc-form .btn{min-height:44px;padding:8px 16px;font-size:15px;width:auto}
+.doc-form.wait .btn{opacity:.5;pointer-events:none}
+.doc-note{font-size:12px;color:var(--soft);padding:0 14px 10px;line-height:1.4}
+@media(max-width:480px){.doc-help{right:10px;bottom:10px}.doc-fab span{display:none}.doc-fab{padding:4px}.doc-panel{height:calc(100dvh - 24px)}}
+.doc-panel form.doc-form{display:flex;background:none;border:0;border-top:1px solid var(--line);border-radius:0;box-shadow:none;padding:10px 12px;margin:0;gap:8px}
