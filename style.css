@@ -341,3 +341,17 @@ fieldset.pick[hidden]{display:none}
 .doc-note{font-size:12px;color:var(--soft);padding:0 14px 10px;line-height:1.4}
 @media(max-width:480px){.doc-help{right:10px;bottom:10px}.doc-fab span{display:none}.doc-fab{padding:4px}.doc-panel{height:calc(100dvh - 24px)}}
 .doc-panel form.doc-form{display:flex;background:none;border:0;border-top:1px solid var(--line);border-radius:0;box-shadow:none;padding:10px 12px;margin:0;gap:8px}
+/* mobile polish (Jan 2027) */
+header.open ~ .doc-help, body.kb .doc-help{display:none}
+@media(max-width:920px){body{padding-bottom:76px}}
+@media(max-width:480px){
+.pill{font-size:13px;padding:5px 12px;max-width:100%}
+.doc-help{right:12px;bottom:12px}
+.doc-fab svg{width:46px;height:46px;border-width:2.5px}
+footer nav{gap:4px 18px}
+footer nav a{padding:10px 0;display:inline-block}
+.doc-panel{height:calc(100dvh - 24px);width:calc(100vw - 24px)}
+.doc-chips{overflow-x:auto;flex-wrap:nowrap;padding-bottom:8px;-webkit-overflow-scrolling:touch}
+.doc-chips button,.doc-chips a{flex:none;min-height:36px}
+.tick input{width:24px;height:24px;flex:none}
+}

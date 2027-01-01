@@ -158,10 +158,13 @@ box.innerHTML=`<button class="doc-fab" id="doc-fab" type="button" aria-expanded=
 <button type="button" data-q="How do I know my baby is getting enough breast milk?">Is baby getting enough milk?</button>
 <a href="danger.html">Danger signs</a>
 </div>
-<form class="doc-form" id="doc-form"><label class="vh" for="doc-in">Your question</label><textarea id="doc-in" rows="1" maxlength="800" placeholder="Ask about pregnancy, birth, feeding or your baby…"></textarea><button class="btn c" type="submit" aria-label="Send">Send</button></form>
+<form class="doc-form" id="doc-form"><label class="vh" for="doc-in">Your question</label><textarea id="doc-in" rows="1" maxlength="800" placeholder="Ask about pregnancy or your baby…"></textarea><button class="btn c" type="submit" aria-label="Send">Send</button></form>
 <p class="doc-note">General health education, not a diagnosis. In an emergency, go to the nearest hospital.</p>
 </div>`;
 document.body.appendChild(box);
+// hide the help button while a phone keyboard is open, so it doesn't cover form fields
+document.addEventListener('focusin',e=>{if(innerWidth<=920&&e.target.matches('input,select,textarea')&&!box.contains(e.target))document.body.classList.add('kb')});
+document.addEventListener('focusout',()=>document.body.classList.remove('kb'));
 const fab=$('doc-fab'),panel=$('doc-panel'),log=$('doc-log'),form=$('doc-form'),inp=$('doc-in');
 const hist=[];let busy=false,greeted=false;
 let samplerP=null;const sampler=()=>samplerP||(samplerP=(window.claude&&window.claude.use?window.claude.use('sample'):Promise.resolve(null)).catch(()=>null));
