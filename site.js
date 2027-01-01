@@ -109,7 +109,7 @@ const f=$('reg');
 if(f){
 const done=$('done');
 const slug=v=>v.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,30);
-const msg=u=>"Hi sis! I just registered for Nobody told me, the first Milk Village Meeting: a free live session with doctors on what every woman should know before, during and after having a baby. Come with me! Register here: "+u;
+const msg=u=>"Hi sis! I just registered for Nobody told me, the first Milk Village Meeting on Saturday 6 February: a free live session with doctors on what every woman should know before, during and after having a baby. Come with me! Register here: "+u;
 let inviteUrl=new URL(MEET,location.href).href;
 f.addEventListener('submit',e=>{e.preventDefault();if(!f.checkValidity()){f.reportValidity();return}
 const name=f.elements.name.value.trim(),n=slug(name);

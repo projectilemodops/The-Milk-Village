@@ -140,7 +140,7 @@ body["index.html"] = ('The Milk Village', 'Home page of The Milk Village, a free
 <div class="doors">
 <a class="door" href="learn.html"><span aria-hidden="true">📚</span><h3>Learn</h3><p>Planning a family, pregnancy, breastfeeding, babies, your own health, and work and money.</p><em>What we cover</em></a>
 <a class="door" href="village.html"><span aria-hidden="true">🏡</span><h3>The Village</h3><p>How the WhatsApp group runs, from the 9am Morning Gist to the Friday meeting.</p><em>How it works</em></a>
-<a class="door" href="meeting.html"><span aria-hidden="true">📅</span><h3>First meeting</h3><p>"Nobody told me": a free live session with doctors for women at every stage. Bring a sister along.</p><em>Register now</em></a>
+<a class="door" href="meeting.html"><span aria-hidden="true">📅</span><h3>First meeting</h3><p>"Nobody told me": a free live session with doctors on Saturday 6 February 2027. Bring a sister along.</p><em>Register now</em></a>
 </div>
 </div>
 </section>
@@ -218,7 +218,7 @@ body["meeting.html"] = ('First meeting: The Milk Village', 'Registration page fo
 <section class="meet" id="register">
 <div class="wrap">
 <div>
-<span class="when">Friday, 8pm · date shared with everyone who registers</span>
+<span class="when">Saturday, 6 February 2027 · online · time shared with everyone who registers</span>
 <p>We'll cover:</p>
 <ul>
 <li><b>Before:</b> getting your body ready for pregnancy, and when to see a doctor if it isn't happening</li>
