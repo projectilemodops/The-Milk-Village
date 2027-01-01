@@ -69,6 +69,34 @@ function doPost(e) {
   return ContentService.createTextOutput('ok');
 }
 
+/**
+ * Run this once from the Apps Script editor (choose setupSheets, then Run).
+ * It creates a tab for every form with its column headings, so the sheet is ready
+ * before the first answer comes in. Tabs that already have data are left alone.
+ */
+function setupSheets() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const report = [];
+  Object.keys(COLUMNS).forEach(function (form) {
+    const header = ['submitted at'].concat(COLUMNS[form], ['email sent']);
+    let sh = ss.getSheetByName(form);
+    if (!sh) {
+      sh = ss.insertSheet(form);
+      report.push(form + ': created');
+    } else if (sh.getLastRow() > 1) {
+      report.push(form + ': already has answers, left as it is');
+      return;
+    } else {
+      report.push(form + ': headings written');
+    }
+    sh.getRange(1, 1, 1, header.length).setValues([header]).setFontWeight('bold').setBackground('#FFF6EA');
+    sh.setFrozenRows(1);
+    sh.autoResizeColumns(1, header.length);
+  });
+  Logger.log(report.join('\n'));
+  try { SpreadsheetApp.getUi().alert('Milk Village sheet is ready:\n\n' + report.join('\n')); } catch (e) {}
+}
+
 function doGet() {
   return ContentService.createTextOutput('The Milk Village form receiver is running.');
 }
