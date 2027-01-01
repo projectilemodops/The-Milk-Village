@@ -38,7 +38,7 @@ Once SHEET_URL is filled in, the "Draft site: answers are not saved yet" lines d
 
 ### Confirmation emails
 
-- The emails go out from the Google account that owns the sheet, under the name "The Milk Village". Replies go to milkvillage.ng@gmail.com, so set that inbox up first, or change REPLY_TO at the top of the script.
+- The emails go out from the Google account that owns the sheet, under the name "The Milk Village". Replies go to hello@themilkvillage.ng, which Cloudflare Email Routing forwards to milkvillage.ng@gmail.com. Change REPLY_TO at the top of the script to use another address.
 - To see a sample, choose testEmail in the function menu at the top of the Apps Script editor and click Run. A test email lands in your own inbox.
 - Google allows about 100 emails a day on a free Gmail account and about 1,500 a day on Google Workspace. Past that, the row says "failed" and the form answer is still saved.
 - To change the wording, edit the text inside buildEmail in the script, then use Deploy > Manage deployments > pencil icon > Version: New version > Deploy. This keeps the same web app URL.
@@ -77,7 +77,7 @@ From now on, every change saved to the main branch on GitHub goes live by itself
 [ ] Tap every "Join the Village" button and check it opens the WhatsApp community
 [ ] Add the first meeting date to meeting.html once it's fixed
 [ ] Add Dr Fikayo's photo on about.html (it still says "Photo of Dr Fikayo goes here")
-[ ] Set up the milkvillage.ng@gmail.com email, or change the address in the footer
+[x] Contact address in the footer is hello@themilkvillage.ng (Cloudflare Email Routing forwards it to milkvillage.ng@gmail.com)
 [ ] Ask a doctor on the panel to read the Danger signs page once more
 [ ] Read the Omugwo and Village Market pages and change any detail that doesn't match your plan
 

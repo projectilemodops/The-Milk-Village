@@ -12,7 +12,7 @@
 const SITE = 'https://www.themilkvillage.ng';
 const WHATSAPP = 'https://chat.whatsapp.com/H68yjnPQzK174qCr5yNC2F';
 const INSTAGRAM = 'https://instagram.com/themilkvillage.ng';
-const REPLY_TO = 'milkvillage.ng@gmail.com';   // where replies to the emails go
+const REPLY_TO = 'hello@themilkvillage.ng';   // where replies to the emails go (forwards to milkvillage.ng@gmail.com)
 const FROM_NAME = 'The Milk Village';
 const MEETING_TITLE = "Nobody told me: what every woman should know before, during and after having a baby";
 const MEETING_WHEN = 'Saturday, 6 February 2027 (Nigeria time). We will send the start time and the joining link before the day.';

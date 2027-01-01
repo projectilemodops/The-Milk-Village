@@ -77,7 +77,7 @@ def foot():
 <div class="wrap">
 <img src="symbol.svg" alt="The Milk Village symbol">
 <nav aria-label="Footer">{links}</nav>
-<p>Contact: milkvillage.ng@gmail.com · Instagram: @themilkvillage.ng</p>
+<p>Contact: <a href="mailto:hello@themilkvillage.ng">hello@themilkvillage.ng</a> · Instagram: @themilkvillage.ng</p>
 <p class="note">Everything on this site is general health education. It is not a diagnosis and doesn't replace your own doctor, nurse or midwife. © 2027 The Milk Village</p>
 </div>
 </footer>
