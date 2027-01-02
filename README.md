@@ -43,6 +43,6 @@ See [SETUP.md](SETUP.md) for Netlify hosting, the themilkvillage.ng domain on Wh
 
 ## Dr Fikayo's assistant
 
-The help button at the bottom of every page (in `site.js`) answers questions only when the site is opened inside Claude. On the live site it sends people to the WhatsApp village and the antenatal waitlist. Answering everyone needs a server function and an AI API key.
+The help button at the bottom of every page (in `site.js`) is a booking assistant: it books personal consultations with Dr Fikayo and antenatal sessions, and points people to the right page. It does not give health advice; health questions are redirected to a consultation, and danger words show a go-to-hospital message before any AI reply. It only works when the site is opened inside Claude. On the live site it sends people to the WhatsApp village and the antenatal waitlist. Answering everyone needs a server function and an AI API key.
 
 Photos: Andrae Ricketts, Eibner Saliba and Luiza Braun on Unsplash.

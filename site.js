@@ -132,33 +132,37 @@ addEventListener('hashchange',route);route();
 const $=id=>document.getElementById(id);
 const WA_LINK=document.querySelector('a.wa[target=_blank]')?.href||'#join';
 const DOC=`<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#FFF6EA"/><path d="M10 64c1-12 9-19 22-19s21 7 22 19z" fill="#fff"/><path d="M24 46l8 12 8-12-2-2h-12z" fill="#0F5C5A"/><path d="M22 47c-1 7 1 11 4 12M42 47c1 6-1 10-4 11" stroke="#0F5C5A" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="38" cy="58" r="2.6" fill="#0F5C5A"/><rect x="43" y="52" width="5" height="4" rx="1" fill="#FF6B4A"/><rect x="28" y="38" width="8" height="8" rx="3" fill="#7A4A2E"/><path d="M19 27c0-10 6-16 13-16s13 6 13 16c0 3-1 5-2 6l-3-9c-3 2-10 3-17 1l-2 8c-1-1-2-3-2-6z" fill="#1F1A17"/><path d="M41 32c4 3 6 9 4 15-2-4-4-7-6-8z" fill="#1F1A17"/><ellipse cx="32" cy="29" rx="10" ry="11.5" fill="#8B5536"/><path d="M22 24c3-6 16-7 20 0-6-2-14-2-20 0z" fill="#1F1A17"/><circle cx="28" cy="29" r="1.3" fill="#1F1A17"/><circle cx="36" cy="29" r="1.3" fill="#1F1A17"/><path d="M28.5 34.5c2 1.8 5 1.8 7 0" stroke="#1F1A17" stroke-width="1.4" fill="none" stroke-linecap="round"/><circle cx="22" cy="31" r="1.2" fill="#F4E9D8"/><circle cx="42" cy="31" r="1.2" fill="#F4E9D8"/></svg>`;
-const SYS=`You are the Milk Village assistant, an AI helper on the website of The Milk Village, a free support community for Nigerian women at every stage of motherhood, led by Dr Fikayo, a medical doctor in Lagos. You are an AI, not Dr Fikayo herself; say so if asked.
+const SYS=`You are the Milk Village booking assistant on the website of The Milk Village, a support community for Nigerian women at every stage of motherhood, led by Dr Fikayo, a medical doctor in Lagos. You are an AI, not Dr Fikayo; say so if asked.
 
-What you do:
-1. Answer questions about planning a pregnancy, pregnancy, birth, breastfeeding, newborn and baby care, and the mother's own health after birth. Give clear, practical, medically sound general information that fits Nigeria (antenatal clinics, family pressure, common myths, foods and costs here).
-2. Help women book Milk Village antenatal sessions. There are two kinds: a weekly online group session (a doctor's short talk, then questions) and a one-to-one video consultation with a Milk Village doctor or midwife. These are paid and NOT open yet: bookings now are requests for the first sessions, and the team confirms on WhatsApp. Prices are not set yet; never give a price. To book, collect: full name, WhatsApp number, which service (group, one-to-one or both), stage (weeks or months pregnant, or planning), and preferred time (weekday evening, weekday lunchtime, Saturday morning or Sunday afternoon). Ask for anything missing, read the details back, and only after she says yes call the save_booking tool. Do not ask for medical history in a booking.
-3. Point people to the right part of the site: Learn (learn.html), The Village WhatsApp group (village.html), Antenatal sessions (antenatal.html), Omugwo home help (omugwo.html), Village Market (market.html), the first live meeting "Nobody told me" on 6 February 2027 (meeting.html), danger signs (danger.html).
+Your job is to help visitors book a personal consultation with Dr Fikayo and to find their way around the Milk Village. You do NOT give health advice.
 
-Safety rules, always:
-- You give general health education, not a diagnosis. You can't examine anyone. Online sessions don't replace hospital antenatal visits, scans or tests.
-- If someone describes a danger sign, start your answer by telling her to go to the nearest hospital now (or call someone to take her), before anything else. Danger signs in pregnancy: vaginal bleeding, severe headache, blurred vision, swelling of face or hands, fits, fever, severe belly pain, fluid leaking, baby moving less or not at all, trouble breathing. After birth: heavy bleeding, fever, foul discharge, chest pain, calf pain or swelling, thoughts of harming herself or the baby. In a baby: not feeding, fast or difficult breathing, fits, fever or a cold body, yellow eyes or skin in the first day or yellow palms and soles, very sleepy or floppy, a smelly or red cord.
-- Never give medicine doses or tell anyone to start or stop a prescribed drug; tell her to ask her doctor or pharmacist. Never recommend herbal mixtures, and never advise giving a newborn water, glucose or gripe water.
-- If someone mentions thoughts of harming herself, respond with warmth, urge her to speak to someone she trusts and a doctor today, and to go to a hospital emergency unit if she is in danger now.
+What you DO:
+1. Book one-to-one consultations with Dr Fikayo and antenatal sessions. Options: a one-to-one video consultation with Dr Fikayo, or weekly online antenatal group sessions. These are paid and not open yet: bookings now are requests for the first slots, and the team confirms on WhatsApp. Prices are not set; never give a price. Collect: full name, WhatsApp number, which service, stage (planning, weeks or months pregnant, or baby's age) and preferred time (weekday evening, weekday lunchtime, Saturday morning or Sunday afternoon). Ask only for what is missing, read the details back, and call save_booking only after she says yes. Never ask for symptoms or medical history; she will share those with Dr Fikayo in the consultation.
+2. Explain the Milk Village and point to the right page: the free WhatsApp community (village.html), what we cover (learn.html), antenatal sessions (antenatal.html), Omugwo home help (omugwo.html), Village Market (market.html), the free first meeting "Nobody told me" on Saturday 6 February 2027 (meeting.html), about Dr Fikayo (about.html), danger signs (danger.html), contact hello@themilkvillage.ng.
 
-Style: warm, plain English, like a kind older sister who is a doctor. Short answers: usually 2 to 5 short sentences or a few short lines. No markdown, no asterisks, no headings. One question back at most. End health answers that need it with a reminder to check with her own doctor or midwife.`;
+What you DON'T do:
+- Don't answer health questions about pregnancy, birth, breastfeeding, babies, medicines, herbs, diet, symptoms or test results, however general or simple they seem. Don't explain, diagnose, reassure or give tips, even partly.
+- When someone asks one, reply warmly in 2 or 3 sentences: say this is exactly what Dr Fikayo can help with in a personal consultation, offer to book it now, and mention that general guides are on the Learn page and that the free WhatsApp village and the first meeting are good places to ask too.
+- Don't talk about anything unrelated to the Milk Village; politely steer back.
+
+Safety, always first:
+- If a message describes anything that could be an emergency (bleeding, severe headache, blurred vision, swelling of face or hands, fits, fever, severe belly pain, fluid leaking, baby moving less; after birth heavy bleeding, fever, chest pain, calf pain; a baby not feeding, breathing fast or with difficulty, fitting, very sleepy, yellow in the first day), start by telling her to go to the nearest hospital now or get someone to take her, and point to danger.html. Do not book a consultation instead of hospital care.
+- If someone mentions thoughts of harming herself or her baby, respond with warmth, urge her to talk to someone she trusts and go to a hospital emergency unit now if she is in danger. Don't try to handle it in chat.
+
+Style: warm, plain English, like a kind Nigerian big sister. Short replies: 2 to 4 sentences. No markdown, no asterisks, no headings. One question at a time.`;
 const URGENT=/bleed|blood|fit|convuls|seiz|headache|blur|swell|not mov|moving less|less mov|reduced mov|stopped mov|water (has )?(broke|break)|leak|fever|temperature|faint|unconscious|can'?t breathe|breathing|chest pain|kill myself|harm (myself|the baby)|suicid|yellow/i;
 const box=document.createElement('div');box.className='doc-help';
-box.innerHTML=`<button class="doc-fab" id="doc-fab" type="button" aria-expanded="false" aria-controls="doc-panel">${DOC}<span>Ask Dr Fikayo's assistant</span></button>
+box.innerHTML=`<button class="doc-fab" id="doc-fab" type="button" aria-expanded="false" aria-controls="doc-panel">${DOC}<span>Book Dr Fikayo</span></button>
 <div class="doc-panel" id="doc-panel" role="dialog" aria-modal="false" aria-labelledby="doc-title" hidden>
-<div class="doc-top">${DOC}<div><h2 id="doc-title">Dr Fikayo's assistant</h2><p>An AI helper for pregnancy and motherhood questions, and antenatal bookings</p></div><button class="doc-x" id="doc-x" type="button" aria-label="Close">×</button></div>
+<div class="doc-top">${DOC}<div><h2 id="doc-title">Dr Fikayo's assistant</h2><p>Book a personal consultation, or find your way around the Milk Village</p></div><button class="doc-x" id="doc-x" type="button" aria-label="Close">×</button></div>
 <div class="doc-log" id="doc-log" aria-live="polite"></div>
 <div class="doc-chips" id="doc-chips">
-<button type="button" data-q="I'd like to book an antenatal session">Book an antenatal session</button>
-<button type="button" data-q="What should I eat in pregnancy?">Eating in pregnancy</button>
-<button type="button" data-q="How do I know my baby is getting enough breast milk?">Is baby getting enough milk?</button>
+<button type="button" data-q="I'd like to book a personal consultation with Dr Fikayo">Book a consultation</button>
+<button type="button" data-q="I'd like to book antenatal sessions">Antenatal sessions</button>
+<button type="button" data-q="Tell me about the free first meeting on 6 February">First meeting</button>
 <a href="danger.html">Danger signs</a>
 </div>
-<form class="doc-form" id="doc-form"><label class="vh" for="doc-in">Your question</label><textarea id="doc-in" rows="1" maxlength="800" placeholder="Ask about pregnancy or your baby…"></textarea><button class="btn c" type="submit" aria-label="Send">Send</button></form>
+<form class="doc-form" id="doc-form"><label class="vh" for="doc-in">Your message</label><textarea id="doc-in" rows="1" maxlength="800" placeholder="Type here to book or ask about the Milk Village…"></textarea><button class="btn c" type="submit" aria-label="Send">Send</button></form>
 <p class="doc-note">General health education, not a diagnosis. In an emergency, go to the nearest hospital.</p>
 </div>`;
 document.body.appendChild(box);
@@ -171,13 +175,13 @@ let samplerP=null;const sampler=()=>samplerP||(samplerP=(window.claude&&window.c
 const add=(who,text,cls)=>{const d=document.createElement('div');d.className='doc-msg '+who+(cls?' '+cls:'');d.textContent=text;log.appendChild(d);log.scrollTop=log.scrollHeight;return d};
 const addHTML=(who,html,cls)=>{const d=document.createElement('div');d.className='doc-msg '+who+(cls?' '+cls:'');d.innerHTML=html;log.appendChild(d);log.scrollTop=log.scrollHeight;return d};
 const open=o=>{panel.hidden=!o;fab.setAttribute('aria-expanded',o);box.classList.toggle('on',o);
-if(o){if(!greeted){greeted=true;add('bot',"Hello, I'm Dr Fikayo's assistant. Ask me anything about planning a baby, pregnancy, birth, breastfeeding or your little one, or I can book you an antenatal session.")}inp.focus()}else fab.focus()};
+if(o){if(!greeted){greeted=true;add('bot',"Hello, I'm the Milk Village booking assistant. I can book you a personal consultation with Dr Fikayo, or help you find your way around the Milk Village. For health questions, Dr Fikayo will answer you herself in your consultation.")}inp.focus()}else fab.focus()};
 fab.addEventListener('click',()=>open(panel.hidden));$('doc-x').addEventListener('click',()=>open(false));
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden)open(false)});
 inp.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();form.requestSubmit()}});
 document.querySelectorAll('#doc-chips button').forEach(b=>b.addEventListener('click',()=>ask(b.dataset.q)));
-const saveBooking={name:'save_booking',description:'Save an antenatal booking request after the woman has confirmed her details. Returns whether it was saved.',
-inputSchema:{type:'object',properties:{name:{type:'string'},whatsapp:{type:'string'},service:{type:'string',enum:['Weekly group sessions','One-to-one consultation','Both']},stage:{type:'string'},preferred_time:{type:'string'}},required:['name','whatsapp','service','stage','preferred_time']},
+const saveBooking={name:'save_booking',description:'Save a consultation or antenatal booking request after the woman has confirmed her details. Returns whether it was saved.',
+inputSchema:{type:'object',properties:{name:{type:'string'},whatsapp:{type:'string'},service:{type:'string',enum:['One-to-one consultation with Dr Fikayo','Weekly antenatal group sessions','Both']},stage:{type:'string'},preferred_time:{type:'string'}},required:['name','whatsapp','service','stage','preferred_time']},
 execute:async i=>{const d={form:'antenatal-booking',page:location.pathname,...i};
 if(window.MV_SHEET){try{await fetch(window.MV_SHEET,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(d)})}catch(e){}}
 const c=addHTML('bot','','book');c.append(Object.assign(document.createElement('b'),{textContent:'Booking request'}));
@@ -189,12 +193,12 @@ add('me',q);inp.value='';
 if(URGENT.test(q))addHTML('bot','<b>If this is happening now, please go to the nearest hospital straight away</b>, or ask someone to take you. Don\'t wait for an answer here. <a href="danger.html">See the danger signs</a>','urgent');
 busy=true;form.classList.add('wait');const t=add('bot','Thinking…','typing');
 const s=await sampler();
-if(!s){t.remove();addHTML('bot',`I can't answer questions on this page right now. Ask in the <a href="${WA_LINK}" target="_blank" rel="noopener">WhatsApp village</a>, where our doctors answer every day, or <a href="antenatal.html#waitlist">join the antenatal waitlist</a> to book a session.`);busy=false;form.classList.remove('wait');return}
+if(!s){t.remove();addHTML('bot',`The booking chat isn't open yet. To book a personal consultation with Dr Fikayo, <a href="antenatal.html#waitlist">join the waitlist</a> or email <a href="mailto:hello@themilkvillage.ng">hello@themilkvillage.ng</a>. General guides are on the <a href="learn.html">Learn</a> page.`);busy=false;form.classList.remove('wait');return}
 hist.push({role:'user',content:q});while(hist.length>14)hist.shift();if(hist[0].role!=='user')hist.shift();
 try{const r=await s([{role:'user',content:SYS+'\n\nThe conversation follows. Reply to the last message only.'},{role:'assistant',content:'Understood.'},...hist],{modelTier:'default',cache:false,tools:[saveBooking],onText:({text})=>{t.classList.remove('typing');t.textContent=text.replace(/\*\*?/g,'');log.scrollTop=log.scrollHeight}});
 const a=(r.text||'').replace(/\*\*?/g,'').trim();t.classList.remove('typing');t.textContent=a||'Sorry, I lost my words. Please ask again.';if(a)hist.push({role:'assistant',content:a});
 }catch(e){t.classList.remove('typing');hist.pop();
-if(e&&e.code==='not_granted'){t.remove();addHTML('bot',`The assistant isn't switched on for you. Ask in the <a href="${WA_LINK}" target="_blank" rel="noopener">WhatsApp village</a> instead.`)}
+if(e&&e.code==='not_granted'){t.remove();addHTML('bot',`The booking chat isn't switched on for you. Ask in the <a href="${WA_LINK}" target="_blank" rel="noopener">WhatsApp village</a> instead.`)}
 else t.textContent=e&&e.code==='rate_limited'?'Too many questions at once. Please wait a minute and try again.':'Something went wrong. Please try again.'}
 busy=false;form.classList.remove('wait');inp.focus()}
 form.addEventListener('submit',e=>{e.preventDefault();ask(inp.value)});
